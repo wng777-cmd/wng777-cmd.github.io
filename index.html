@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="20261126-naver-direct-1" name="site-release"/>
+<meta content="20261204-home-actions" name="site-release"/>
 <script src="scripts/site-version-guard.js?v=20260903interior1"></script>
 <meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control"/>
 <meta content="no-cache" http-equiv="Pragma"/>
@@ -31,19 +31,29 @@
 .model[data-model="EX30CC"] img{object-position:center 78%}
 @media(max-width:700px){.trim-toggle{font-size:9px}.trim-card:hover{transform:none}.model img{object-position:center 58%}.model[data-model="EX30CC"] img{object-position:center 80%}}
 </style>
-<style id="consult-entry-style">.consult-entry{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1240px;margin:20px auto 26px;padding:26px 32px;background:#172d40;color:#fff;border-radius:12px}.consult-entry-copy>span{font-size:11px;letter-spacing:2px;color:#bfcfdb}.consult-entry h2{font-size:25px;line-height:1.3;margin:6px 0;color:#fff}.consult-entry p{margin:4px 0;color:#e0e8ed;font-size:14px}.consult-entry small{color:#c4d2dc;font-size:12px}.consult-entry>a{display:inline-flex;align-items:center;justify-content:center;gap:20px;flex-shrink:0;padding:15px 24px;background:#fff;color:#172d40;border-radius:6px;text-decoration:none;font-size:15px;font-weight:750;min-height:44px}.consult-entry>a:hover{background:#e8eff4}.consult-entry>a:focus-visible,.nav .consult-nav:focus-visible{outline:3px solid #739cbd;outline-offset:3px}.nav .consult-nav{font-weight:800}.profile-actions .consult-profile{background:#172d40;color:white}.mp-consult{display:block;margin:10px 0 0;padding:12px;text-align:center;background:#172d40;color:#fff!important;text-decoration:none;border-radius:6px;font-weight:700}@media(max-width:1300px){.consult-entry{margin-left:24px;margin-right:24px}}@media(max-width:700px){.consult-entry{margin:14px 12px 20px;padding:22px;flex-direction:column;align-items:stretch;gap:14px}.consult-entry h2{font-size:22px}.consult-entry>a{width:100%;box-sizing:border-box}.consult-entry-copy>span{font-size:10px}}</style>
-<style id="consult-top-style">.top .consult-top-cta{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;background:#fff;color:#172d40!important;text-decoration:none;font-size:13px;font-weight:750;padding:10px 15px;border-radius:5px;line-height:1.4}.top .nav{gap:clamp(8px,1.2vw,22px)}.consult-entry{display:flex!important;visibility:visible!important;opacity:1!important}@media(max-width:1080px){.top .consult-top-cta{margin-left:auto}.top .hamb{margin-left:0}}@media(max-width:700px){.top .consult-top-cta{display:none!important}.top .hamb{margin-left:auto}}</style></head>
+<style id="home-actions-style">
+.home-actions{display:flex;justify-content:center;align-items:center;gap:8px;padding:9px 16px;background:#f3f5f6;border-bottom:1px solid #dce3e7}
+.home-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:36px;min-width:112px;padding:5px 13px;border:1px solid #b9c8d3;border-radius:6px;background:#fff;color:#172d40;text-decoration:none;white-space:nowrap;font-size:13px;font-weight:700}
+.home-actions a.primary{background:#172d40;border-color:#172d40;color:#fff}
+.home-actions a:hover,.home-actions a:focus-visible{border-color:#739cbd}
+.home-actions a:focus-visible,.compact-categories .category-card:focus-visible{outline:2px solid #5687ad;outline-offset:2px}
+.category-showcase.compact-categories{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 5px}
+.compact-categories .category-card{min-height:35px;padding:5px 10px;border-radius:6px;text-align:center;font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:700px){.home-actions{padding:7px 12px}.home-actions a,.compact-categories .category-card{min-height:40px}.category-showcase.compact-categories{gap:5px}.compact-categories .category-card{padding-inline:8px}}
+</style>
+</head>
 <body>
 <header class="top">
 <img alt="VOLVO" src="assets/img02.webp"/>
 <nav class="nav">
-<a href="#lineup">모델 라인업</a><a href="#tools">트림·가격</a><a href="#tools">모델 비교</a><a href="#tools">볼보 기술</a><a href="#colors">컬러</a><a href="#tools">액세서리</a><a href="#service">서비스센터</a><a href="quotation.html">견적</a><a href="#contact">상담</a>
+<a href="#lineup">모델 라인업</a><a href="#tools">트림·가격</a><a href="#tools">모델 비교</a><a href="#tools">볼보 기술</a><a href="#colors">컬러</a><a href="#tools">액세서리</a><a href="#service">서비스센터</a>
 </nav>
-<a class="consult-top-cta" href="https://naver.me/5imQotkR">상담 신청하기 →</a>
 <button class="hamb" aria-label="빠른 메뉴 열기">☰</button>
 </header>
-<section class="consult-entry" aria-labelledby="consult-entry-title"><div class="consult-entry-copy"><span>VOLVO · PERSONAL CONSULTATION</span><h2 id="consult-entry-title">볼보 구매 상담 신청</h2><p>구매 견적 · 출고 가능 차량 · 할부 및 리스</p><small>네이버 폼으로 간편하게 신청</small></div><a href="https://naver.me/5imQotkR">상담 신청하기 <span aria-hidden="true">→</span></a></section>
-<section class="consult-entry" aria-labelledby="quotation-entry-title"><div class="consult-entry-copy"><span>VOLVO · QUOTATION</span><h2 id="quotation-entry-title">차량 구매 견적</h2><p>현금 · 할부 · 리스 · 렌트</p></div><a href="quotation.html">견적 보기 <span aria-hidden="true">→</span></a></section>
+<nav class="home-actions" aria-label="견적 및 상담">
+<a class="primary" href="quotation.html">견적 보기</a>
+<a href="https://naver.me/5imQotkR">상담 신청</a>
+</nav>
 <section class="hero">
 <div class="copy">
 <div class="ey">VOLVO PERSONAL GUIDE · MY26 / MY27</div>
@@ -69,12 +79,13 @@
 <section class="section" id="lineup">
 <div class="line">
 <div class="intro"><div><div class="ey">MODEL LINEUP</div><h2>VOLVO LINEUP</h2></div><p>차체 형태로 먼저 찾고,<br/>세부 트림에서 파워트레인을 비교하세요.</p></div>
-<div class="category-showcase">
-<button class="category-card active" data-filter="suv" onclick="filterCategory('suv',this)"><span class="cat-kicker">VOLVO SUV</span><strong>SUV</strong><small>XC40 · XC60 · XC90</small><span class="cat-arrow">차량 보기 →</span></button>
-<button class="category-card" data-filter="electric" onclick="filterCategory('electric',this)"><span class="cat-kicker">PURE ELECTRIC</span><strong>ELECTRIC</strong><small>EX30 · EX30 Cross Country · EX90 · ES90</small><span class="cat-arrow">차량 보기 →</span></button>
-<button class="category-card" data-filter="sedan" onclick="filterCategory('sedan',this)"><span class="cat-kicker">SEDAN · CROSS COUNTRY</span><strong>SEDAN &amp; CC</strong><small>S90 · V60 Cross Country</small><span class="cat-arrow">차량 보기 →</span></button>
+<div class="category-showcase compact-categories" role="group" aria-label="차량 카테고리">
+<button type="button" class="category-card" data-filter="all" onclick="filterCategory('all',this)">전체</button>
+<button type="button" class="category-card active" data-filter="suv" onclick="filterCategory('suv',this)">SUV</button>
+<button type="button" class="category-card" data-filter="electric" onclick="filterCategory('electric',this)">전기차</button>
+<button type="button" class="category-card" data-filter="sedan" onclick="filterCategory('sedan',this)">세단·CC</button>
 </div>
-<div class="model-head"><div><span>SELECTED MODELS</span><h3 id="selectedCategoryTitle">SUV 라인업</h3></div><button onclick="filterCategory('all')">전체 모델 보기</button></div>
+<div class="model-head"><h3 id="selectedCategoryTitle">SUV 라인업</h3></div>
 <div class="models" id="modelGrid">
 <div class="model" data-cat="suv" data-model="XC40"><img alt="XC40" decoding="async" loading="lazy" src="https://www.volvocars.com/images/cs/v3/assets/blt0feaa88e629251fc/blt1187c111a71ae018/6849135314f6c3412c4cf5ee/Exterior-bento-front-4x5-XC40-mhev.jpg?branch=prod_alias&format=auto&iar=0&quality=85&w=1920"/><div class="mb"><span class="year">MY26</span><h3>XC40</h3><small>MILD HYBRID · COMPACT SUV</small><div class="mini"><button class="primary" onclick="openModel('XC40')">트림·가격</button><button onclick="location.href='tel:01026503211'">시승 문의</button></div></div></div>
 <div class="model" data-cat="suv" data-model="XC60"><img alt="XC60" decoding="async" loading="lazy" src="https://www.volvocars.com/images/cs/v3/assets/blt0feaa88e629251fc/blt3be30db3bfc830c5/67924bd1e0c4532ac4dce3ac/Bento_1-4x5.jpg?branch=prod_alias&format=auto&iar=0&quality=85&w=1920"/><div class="mb"><span class="year">MY26</span><h3>XC60</h3><small>MILD HYBRID · PLUG-IN HYBRID</small><div class="mini"><button class="primary" onclick="openModel('XC60')">트림·가격</button><button onclick="location.href='tel:01026503211'">시승 문의</button></div></div></div>
