@@ -122,7 +122,7 @@ async function requestEstimate(){
   });
   if(controller.signal.aborted)return;
   if(response.status===422){
-   $("api-status").textContent=input.year===2027&&input.model.startsWith("XC40 ")&&(input.product==="rent"||!["XC40 B4 AWD Ultra Bright","XC40 B4 AWD Ultra Dark"].includes(input.model))?"XC40 2027년식은 현금 견적과 Ultra Bright·Ultra Dark의 일반 할부·운용리스를 지원합니다.":"선택한 조건은 금융 원본에서 확인이 필요합니다.";
+   $("api-status").textContent=input.year===2027&&input.product==="rent"&&input.model.startsWith("EX90 ")?"EX90 렌트는 해당 트림의 보험과 잔존가치 조건 확인이 필요합니다.":input.year===2027&&input.model==="XC40 B4 AWD Plus Bright"&&["loan","lease"].includes(input.product)?"XC40 Plus Bright 2027년식은 현금·일반 렌트 견적을 지원합니다.":"선택한 조건은 금융 원본에서 확인이 필요합니다.";
    return;
   }
   if(!response.ok)throw new Error("Unavailable");
