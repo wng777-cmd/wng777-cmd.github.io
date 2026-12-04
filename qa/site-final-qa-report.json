@@ -1227,7 +1227,7 @@
           "label": "all 46 interior combinations tested"
         },
         {
-          "ok": true,
+          "ok": false,
           "label": "EX30 detailed renderer active"
         },
         {
@@ -1256,7 +1256,8 @@
         }
       ],
       "failures": [
-        "all 46 interior combinations tested"
+        "all 46 interior combinations tested",
+        "EX30 detailed renderer active"
       ]
     },
     "mobile": {
@@ -2490,7 +2491,7 @@
           "label": "mobile menu opens"
         },
         {
-          "ok": true,
+          "ok": false,
           "label": "EX30 detailed renderer active"
         },
         {
@@ -2523,12 +2524,15 @@
         }
       ],
       "failures": [
-        "all 46 interior combinations tested"
+        "all 46 interior combinations tested",
+        "EX30 detailed renderer active"
       ]
     }
   },
   "failures": [
     "desktop: all 46 interior combinations tested",
-    "mobile: all 46 interior combinations tested"
+    "desktop: EX30 detailed renderer active",
+    "mobile: all 46 interior combinations tested",
+    "mobile: EX30 detailed renderer active"
   ]
 }
