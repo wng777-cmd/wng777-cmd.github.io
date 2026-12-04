@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="20261204-home-actions" name="site-release"/>
+<meta content="20261204-wide-home-actions" name="site-release"/>
 <script src="scripts/site-version-guard.js?v=20260903interior1"></script>
 <meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control"/>
 <meta content="no-cache" http-equiv="Pragma"/>
@@ -32,8 +32,8 @@
 @media(max-width:700px){.trim-toggle{font-size:9px}.trim-card:hover{transform:none}.model img{object-position:center 58%}.model[data-model="EX30CC"] img{object-position:center 80%}}
 </style>
 <style id="home-actions-style">
-.home-actions{display:flex;justify-content:center;align-items:center;gap:8px;padding:9px 16px;background:#f3f5f6;border-bottom:1px solid #dce3e7}
-.home-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:36px;min-width:112px;padding:5px 13px;border:1px solid #b9c8d3;border-radius:6px;background:#fff;color:#172d40;text-decoration:none;white-space:nowrap;font-size:13px;font-weight:700}
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;padding:9px max(24px,4.5vw);background:#f3f5f6;border-bottom:1px solid #dce3e7}
+.home-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:36px;min-width:0;padding:5px 13px;border:1px solid #b9c8d3;border-radius:6px;background:#fff;color:#172d40;text-decoration:none;white-space:nowrap;font-size:13px;font-weight:700}
 .home-actions a.primary{background:#172d40;border-color:#172d40;color:#fff}
 .home-actions a:hover,.home-actions a:focus-visible{border-color:#739cbd}
 .home-actions a:focus-visible,.compact-categories .category-card:focus-visible{outline:2px solid #5687ad;outline-offset:2px}
