@@ -1,6 +1,6 @@
 /* 2026-09-03 · 상담용 트림 옵션 상세 비교
    제공된 Volvo The ONE MY26 / MY27 V3.1 Option List를 기준으로,
-   모호한 "편의사양 강화" 대신 트림별 추가·변경 품목과 휠을 바로 표시한다.
+   모호한 "편의사양 강화" 대신 트림별 트림별 기본 사양과 휠을 바로 표시한다.
 */
 (function(){
   'use strict';
@@ -26,7 +26,7 @@
           'Bright 그릴·사이드 윈도 데코·루프 레일',
           '18인치 5-스포크 실버 알로이 휠 · 235/55R18'
         ]},
-        'B4 AWD ULTRA BRIGHT':{kind:'upgrade',title:'PLUS BRIGHT 대비 +260만 원 · 추가·변경 품목',items:[
+        'B4 AWD ULTRA BRIGHT':{kind:'upgrade',title:'PLUS BRIGHT 대비 +260만 원 · 트림별 기본 사양',items:[
           '측방 파크 어시스트 센서 · 360° 카메라',
           'Pixel LED 헤드램프 · 액티브 하이빔',
           '크리스탈 기어 노브 · 리어 파워 차일드 락',
@@ -42,7 +42,7 @@
       }
     },
     XC60:{
-      note:'B5 Plus 대비 Ultra는 시트·오디오·휠이 업그레이드되며, 에어 서스펜션은 별도 선택 사양입니다.',
+      note:'B5 Ultra는 Plus와 시트·오디오·휠 구성이 다릅니다.',
       baseTitle:'B5 AWD PLUS BRIGHT부터 기본 적용되는 주요 사양',
       base:[
         '파일럿 어시스트 · 어댑티브 크루즈 컨트롤 · 360° 카메라',
@@ -59,13 +59,12 @@
           'Bright 그릴·사이드 윈도 데코·루프 레일',
           '19인치 5-더블 스포크 블랙 다이아몬드 컷 휠 · 235/55R19'
         ]},
-        'B5 AWD ULTRA BRIGHT':{kind:'upgrade',title:'PLUS BRIGHT 대비 +500만 원 · 추가·변경 품목',items:[
+        'B5 AWD ULTRA BRIGHT':{kind:'upgrade',title:'PLUS BRIGHT 대비 +500만 원 · 트림별 기본 사양',items:[
           '테일러드 인스트루먼트 패널 · Nappa 가죽 시트',
           '앞좌석 전동 사이드 서포트 · 마사지 · 통풍시트',
           '이중 접합 라미네이티드 윈도',
           'Bowers & Wilkins 프리미엄 사운드 · 서브우퍼',
           '20인치 5-Y 스포크 글로시 블랙 다이아몬드 컷 휠 · 255/45R20',
-          '에어 서스펜션·어댑티브 샤시 선택 시 +260만 원(7,330만 원)'
         ]},
         'B5 AWD ULTRA DARK':{kind:'style',title:'ULTRA BRIGHT와 동일 가격 · Ultra 사양과 Dark 외관',items:[
           'Nappa · 앞좌석 사이드 서포트·마사지·통풍시트',
@@ -73,7 +72,6 @@
           'Bowers & Wilkins 프리미엄 사운드 · 서브우퍼',
           'R-Design 범퍼 · 블랙 그릴·미러·윈도 데코·루프 레일',
           '20인치 5-Y 스포크 글로시 블랙 다이아몬드 컷 휠 · 255/45R20',
-          '에어 서스펜션·어댑티브 샤시 선택 시 +260만 원(7,330만 원)'
         ]},
         'T8 AWD ULTRA BRIGHT':{kind:'power',title:'B5 ULTRA BRIGHT 대비 파워트레인 변경',items:[
           'T8 AWD 플러그인 하이브리드 · 순수 전기주행 최대 61km',
@@ -103,7 +101,7 @@
           'Bright 외관 테마',
           '20인치 휠 · 275/45R20'
         ]},
-        'B6 AWD ULTRA BRIGHT':{kind:'upgrade',title:'PLUS BRIGHT 대비 +1,170만 원 · 추가·변경 품목',items:[
+        'B6 AWD ULTRA BRIGHT':{kind:'upgrade',title:'PLUS BRIGHT 대비 +1,170만 원 · 트림별 기본 사양',items:[
           '에어 서스펜션 · 어댑티브 샤시',
           'Nappa 가죽 · 앞좌석 전동 사이드 서포트·마사지·통풍시트',
           '뒷좌석 측면 윈도 선 블라인드',
@@ -149,19 +147,18 @@
           'Bright 외관 테마',
           '19인치 휠 · 255/40R19'
         ]},
-        'B5 ULTRA BRIGHT':{kind:'upgrade',title:'PLUS BRIGHT 대비 +600만 원 · 추가·변경 품목',items:[
+        'B5 ULTRA BRIGHT':{kind:'upgrade',title:'PLUS BRIGHT 대비 +600만 원 · 트림별 기본 사양',items:[
           'Nappa 가죽 · 앞좌석 전동 사이드 서포트·마사지',
           '앞/뒤 통풍시트 · 뒷좌석 럭셔리 암레스트',
           '뒷좌석 측면 파워 선 블라인드 · 전동식 리어 윈도 선 커튼',
           'Bowers & Wilkins 프리미엄 사운드 · 서브우퍼',
-          '20인치 휠 · 에어 서스펜션 선택 시 +260만 원(7,390만 원)'
+          '20인치 휠'
         ]},
         'B5 ULTRA DARK':{kind:'style',title:'ULTRA BRIGHT와 동일 가격 · Ultra 사양과 Dark 외관',items:[
           'Nappa · 앞좌석 사이드 서포트·마사지 · 앞/뒤 통풍',
           '뒷좌석 럭셔리 암레스트·측면 블라인드·리어 선 커튼',
           'Bowers & Wilkins 프리미엄 사운드 · 서브우퍼',
           '블랙 그릴·미러·윈도 데코 · 20인치 휠',
-          '에어 서스펜션 선택 시 +260만 원(7,390만 원)'
         ]},
         'T8 AWD ULTRA BRIGHT':{kind:'power',title:'B5 ULTRA BRIGHT 대비 파워트레인·샤시 변경',items:[
           'T8 AWD 플러그인 하이브리드 · 순수 전기주행 최대 65km',
@@ -192,7 +189,7 @@
       }
     },
     EX30:{
-      note:'Core·Ultra 모두 272마력 싱글모터 RWD로 주행성능은 동일 · Ultra의 실제 추가·변경 품목과 휠 차이를 아래에 표시했습니다.',
+      note:'Core·Ultra 모두 272마력 싱글모터 RWD로 주행성능은 동일 · Ultra의 실제 트림별 기본 사양과 휠 차이를 아래에 표시했습니다.',
       baseTitle:'CORE부터 공통 적용되는 주요 사양',
       base:[
         '어댑티브 크루즈 컨트롤 · 차선 유지 · 도로 이탈 방지',
@@ -209,7 +206,7 @@
           '디지털 키 · 리어 스포일러 바디 컬러',
           '18인치 5-스포크 실버 에어로 휠 · 225/55R18'
         ]},
-        'ULTRA':{kind:'upgrade',title:'CORE 대비 +488만 원 · 추가·변경 품목',items:[
+        'ULTRA':{kind:'upgrade',title:'CORE 대비 +488만 원 · 트림별 기본 사양',items:[
           '스티어링 어시스트 · 교차로 경보/긴급제동 서포트',
           '파일럿 어시스트 · 파크 파일럿 어시스트',
           '측방 파크 센서 · 360° 카메라 · 눈부심 방지 룸미러/운전석 외부 미러',
@@ -244,32 +241,34 @@
       }
     },
     EX90:{
-      note:'Plus 대비 Ultra는 에어 서스펜션·HD Pixel·Nappa·B&W·22인치 휠이 추가되며, 6인승은 2열 캡틴 시트가 적용됩니다.',
+      note:'Ultra에는 에어 서스펜션·HD Pixel·Nappa·Bowers & Wilkins·22인치 휠이 기본 적용됩니다. 6인승에는 2열 캡틴 시트가 적용됩니다.',
       baseTitle:'Twin Motor PLUS 7-Seater부터 기본 적용되는 주요 사양',
       base:[
         '456마력 Twin Motor AWD · 106kWh · 800V 아키텍처',
         '파일럿 어시스트 · 파크 파일럿 어시스트 · 360° 카메라',
-        '앞좌석 전동/메모리 · 전동 사이드 서포트·마사지·통풍',
-        '4-구역 독립 온도 조절 · 3열 공조 · 파노라믹 글라스 루프',
+        '앞좌석 전동·메모리·통풍 · 앞좌석 및 2열 열선',
+        '4-구역 독립 온도 조절 · 3열 공조 · 히트펌프',
         '14.5인치 센터 디스플레이 · HUD · 스마트폰 무선충전',
         '전동식 트렁크 · 실내 공기 청정 · 디지털 키 플러스'
       ],
       trims:{
         'Twin Motor PLUS · 7-Seater':{kind:'base',title:'PLUS 7-Seater 주요 구성',items:[
           '7인승 · 투어링 샤시 · LED 헤드램프',
-          'Nordico 시트 · Bose 프리미엄 사운드',
+          'Nordico 시트 · Bose 프리미엄 사운드 · 파노라믹 글라스 루프',
           '21인치 8-스포크 에어로 휠 · 앞 265/45R21 · 뒤 295/40R21'
         ]},
-        'Twin Motor ULTRA · 7-Seater':{kind:'upgrade',title:'PLUS 7-Seater 대비 +1,000만 원 · 추가·변경 품목',items:[
+        'Twin Motor ULTRA · 7-Seater':{kind:'upgrade',title:'PLUS 7-Seater 대비 +1,000만 원 · 트림별 기본 사양',items:[
           '에어 서스펜션 · 어댑티브 샤시',
           'High-Definition Pixel 헤드램프 · 소프트 도어 클로징',
-          'Nappa 가죽 · 일렉트로크로믹 글라스 루프 · 크롬 패키지',
+          'Nappa 가죽 · 앞좌석 전동 사이드 서포트·마사지',
+          '일렉트로크로믹 글라스 루프 · 크롬 패키지',
           'Bowers & Wilkins · 앞좌석 헤드레스트 스피커',
           '22인치 5-스포크 에어로 휠 · 앞 265/40R22 · 뒤 295/35R22'
         ]},
         'Twin Motor ULTRA · 6-Seater':{kind:'seat',title:'ULTRA 7-Seater 대비 +200만 원 · 좌석 변경',items:[
           '2열 독립 캡틴 시트 · 6인승 구성',
           '에어 서스펜션·HD Pixel·Nappa·일렉트로크로믹 루프',
+          '앞좌석 전동 사이드 서포트·마사지',
           'Bowers & Wilkins · 헤드레스트 스피커 · 소프트 도어 클로징',
           '22인치 5-스포크 에어로 휠 · 앞 265/40R22 · 뒤 295/35R22'
         ]},
@@ -282,17 +281,18 @@
         'Twin Motor Performance ULTRA · 6-Seater':{kind:'seat',title:'Performance 7-Seater 대비 +200만 원 · 좌석 변경',items:[
           '680마력 Twin Motor Performance · 1회 충전 최대 448km',
           '2열 독립 캡틴 시트 · 6인승 구성',
+          '앞좌석 전동 사이드 서포트·마사지',
           '에어 서스펜션·HD Pixel·Nappa·Bowers & Wilkins',
           '22인치 5-스포크 글로시 블랙 다이아몬드 컷 휠 · 앞 265/40R22 · 뒤 295/35R22'
         ]}
       }
     },
     ES90:{
-      note:'Plus 대비 Ultra는 HD Pixel·Nappa·앞/뒤 통풍·뒷좌석 전동시트·B&W·21인치 휠이 추가됩니다.',
+      note:'Ultra는 HD Pixel·Nappa·앞뒤 통풍·뒷좌석 전동시트·Bowers & Wilkins가 기본입니다. Performance Ultra에는 22인치 휠이 적용됩니다.',
       baseTitle:'Single Motor Extended Range PLUS부터 기본 적용되는 주요 사양',
       base:[
         '파일럿 어시스트 · 파크 파일럿 어시스트 · 360° 카메라',
-        '투어링 샤시 · 파노라믹 글라스 루프 · 전동식 트렁크',
+        '전동식 트렁크 · 히트펌프',
         '앞좌석 전동/메모리 · 앞/뒤 열선시트',
         '4-구역 독립 온도 조절 · 실내 공기 청정 시스템',
         '14.5인치 센터 디스플레이 · HUD · 무선충전',
@@ -302,35 +302,37 @@
         'Single Motor Extended Range PLUS':{kind:'base',title:'Single Motor PLUS 주요 구성',items:[
           '333마력 Single Motor Extended Range · RWD · 92kWh',
           'LED 헤드램프 · Nordico 시트 · Bose 프리미엄 사운드',
+          '투어링 샤시 · 파노라믹 글라스 루프',
           '20인치 7-스포크 에어로 휠 · 앞 245/50R20 · 뒤 275/45R20'
         ]},
-        'Single Motor Extended Range ULTRA':{kind:'upgrade',title:'Single Motor PLUS 대비 +761만 원 · 추가·변경 품목',items:[
+        'Single Motor Extended Range ULTRA':{kind:'upgrade',title:'Single Motor PLUS 대비 +761만 원 · 트림별 기본 사양',items:[
           'High-Definition Pixel 헤드램프 · 소프트 도어 클로징',
           'Nappa 가죽 · 앞좌석 전동 사이드 서포트·마사지',
           '앞/뒤 통풍시트 · 뒷좌석 전동시트',
           '일렉트로크로믹 글라스 루프 · 이중 접합 라미네이티드 윈도',
           'Bowers & Wilkins · 앞좌석 헤드레스트 스피커 · 크롬 패키지',
           '21인치 5-스포크 에어로 휠 · 앞 245/45R21 · 뒤 275/40R21',
-          '에어 서스펜션·어댑티브 샤시 선택 시 8,341만 원'
         ]},
         'Twin Motor PLUS':{kind:'power',title:'Single Motor PLUS 대비 +666만 원 · 파워트레인 변경',items:[
           '456마력 Twin Motor AWD · 1회 충전 최대 520km',
           'LED · Nordico · Bose 프리미엄 사운드',
+          '투어링 샤시 · 파노라믹 글라스 루프',
           '20인치 7-스포크 에어로 휠 · 앞 245/50R20 · 뒤 275/45R20'
         ]},
-        'Twin Motor ULTRA':{kind:'power',title:'Twin Motor PLUS 대비 +781만 원 · Ultra 품목 추가',items:[
+        'Twin Motor ULTRA':{kind:'power',title:'Twin Motor PLUS 대비 +781만 원 · Ultra 기본 사양',items:[
           '456마력 Twin Motor AWD · 1회 충전 최대 520km',
           'HD Pixel · 소프트 도어 클로징 · Nappa · 앞좌석 마사지',
           '앞/뒤 통풍 · 뒷좌석 전동시트 · 일렉트로크로믹 루프',
+          '앞좌석 전동 사이드 서포트 · 이중 접합 라미네이티드 윈도',
           'Bowers & Wilkins · 헤드레스트 스피커 · 크롬 패키지',
           '21인치 5-스포크 에어로 휠 · 앞 245/45R21 · 뒤 275/40R21',
-          '에어 서스펜션·어댑티브 샤시 선택 시 9,041만 원'
         ]},
         'Twin Motor Performance ULTRA':{kind:'power',title:'Twin Motor ULTRA 대비 +800만 원 · 성능·샤시·휠 변경',items:[
           '680마력 Twin Motor Performance AWD · 106kWh · 0→100km/h 4.0초',
           '에어 서스펜션 · 어댑티브 샤시 기본 적용',
           'HD Pixel · Nappa · 마사지 · 앞/뒤 통풍 · 뒷좌석 전동시트',
           'Bowers & Wilkins · 헤드레스트 스피커',
+          '소프트 도어 클로징 · 일렉트로크로믹 글라스 루프 · 이중 접합 윈도',
           '22인치 5-스포크 글로시 블랙/그래파이트 다이아몬드 컷 휠 · 앞 255/40R22 · 뒤 285/35R22'
         ]}
       }
@@ -340,7 +342,7 @@
   function esc(value){
     return String(value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});
   }
-  function kindLabel(kind){return ({base:'기본 트림',upgrade:'추가 옵션',style:'스타일·휠 차이',power:'파워트레인 차이',seat:'좌석 구성 차이'})[kind]||'핵심 차이';}
+  function kindLabel(kind){return ({base:'기본 트림',upgrade:'트림 기본 사양',style:'스타일·휠 차이',power:'파워트레인 차이',seat:'좌석 구성 차이'})[kind]||'핵심 차이';}
   function optionPanel(key){
     var d=details[key];
     if(!d) return '';
@@ -350,7 +352,7 @@
     var guide=details[key];
     return '<div class="cards trim-option-cards">'+d.trims.map(function(t){
       var spec=guide&&guide.trims?guide.trims[t[0]]:null;
-      var items=spec&&spec.items?spec.items:t[3];
+      var items=spec&&spec.items?spec.items:t[3].filter(function(item){return !/선택\s*시|별도\s*선택|유상\s*옵션/.test(item);});
       var title=spec?spec.title:'주요 구성';
       var kind=spec?spec.kind:'base';
       return '<article class="card trim-option-card '+(t[2]==='추천'?'rec':'')+'">'+
@@ -369,7 +371,7 @@
   function openAllTrims(){
     var first=Object.keys(models)[0];
     var tabs=Object.keys(models).map(function(x,i){return '<button class="'+(i?'':'active')+'" onclick="renderTrim(\''+x+'\',this)">'+esc(names[x])+'</button>';}).join('');
-    openM('MY26 · MY27','전체 트림 & 가격','공통 기본사양과 각 트림의 실제 추가·변경 품목을 바로 비교할 수 있습니다.','<div class="tabs" id="tt">'+tabs+'</div><div id="tc">'+trimSection(first)+'</div>');
+    openM('MY26 · MY27','전체 트림 & 가격','공통 기본 사양과 트림별 기본 구성을 비교할 수 있습니다.','<div class="tabs" id="tt">'+tabs+'</div><div id="tc">'+trimSection(first)+'</div>');
   }
   function trimSection(key){
     var d=models[key];var guide=details[key];
@@ -403,7 +405,7 @@
     window.openModel=openModel;
     window.openAllTrims=openAllTrims;
     window.renderTrim=renderTrim;
-    document.documentElement.setAttribute('data-trim-option-detail','20260903-2');
+    document.documentElement.setAttribute('data-trim-option-detail','20261204-standard-equipment');
   }
   install();
 })();
