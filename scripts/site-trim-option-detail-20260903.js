@@ -348,20 +348,59 @@
     if(!d) return '';
     return '<section class="trim-base-panel"><div class="trim-base-head"><b>'+esc(d.baseTitle)+'</b><span>공통사양</span></div><div class="trim-base-grid">'+d.base.map(function(x){return '<div>'+esc(x)+'</div>';}).join('')+'</div></section>';
   }
+  function specKey(name){
+    return name.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  }
+  function trimCard(name,price,badge,items,spec,priceNotes,quoteUrl){
+    var kind=spec?spec.kind:'base';
+    return '<article class="card trim-option-card '+(badge==='추천'?'rec':'')+'">'+
+      '<span class="badge">'+esc(badge)+'</span><h3>'+esc(name)+'</h3><div class="price">'+esc(price)+'</div>'+
+      (priceNotes.length?'<p class="trim-air-price">'+priceNotes.map(esc).join('<br>')+'</p>':'')+
+      '<div class="trim-difference-head"><span class="trim-difference-pill '+esc(kind)+'">'+esc(kindLabel(kind))+'</span><strong>주요 구성</strong></div>'+
+      '<ul class="trim-option-list">'+items.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      (quoteUrl?'<a class="trim-quote-link" href="'+esc(quoteUrl)+'">이 트림 견적 보기</a>':'')+'</article>';
+  }
+  function won(value){return value.toLocaleString('ko-KR')+'원';}
   function cardHTML(d,key){
-    var guide=details[key];
-    return '<div class="cards trim-option-cards">'+d.trims.map(function(t){
-      var spec=guide&&guide.trims?guide.trims[t[0]]:null;
-      var items=spec&&spec.items?spec.items:t[3].filter(function(item){return !/선택\s*시|별도\s*선택|유상\s*옵션/.test(item);});
-      var title=spec?spec.title:'주요 구성';
-      var kind=spec?spec.kind:'base';
-      var xc60Air=key==='XC60'&&/^B5 AWD ULTRA (BRIGHT|DARK)$/i.test(t[0]);
-      return '<article class="card trim-option-card '+(t[2]==='추천'?'rec':'')+'">'+
-        '<span class="badge">'+esc(t[2])+'</span><h3>'+esc(t[0])+'</h3><div class="price">'+(xc60Air?'7,330만 원':esc(t[1]))+'</div>'+
-        (xc60Air?'<p class="trim-air-price">에어 서스펜션·어댑티브 섀시 적용 차량<br>MY26 미적용 기본가 7,070만 원</p>':'')+
-        '<div class="trim-difference-head"><span class="trim-difference-pill '+esc(kind)+'">'+esc(kindLabel(kind))+'</span><strong>'+esc(title)+'</strong></div>'+
-        '<ul class="trim-option-list">'+items.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></article>';
-    }).join('')+'</div>';
+    var guide=(details[key]||{}).trims||{};
+    var guides=new Map(Object.entries(guide).map(function(entry){return [specKey(entry[0]),entry[1]];}));
+    var current=(window.volvoMy27Prices||[]).filter(function(row){return row[0]===(names[key]||key);});
+    var html='';
+    if(current.length){
+      html='<h3 class="trim-year-heading">MY27 트림·가격</h3><div class="cards trim-option-cards">'+current.map(function(row){
+        var model=row[0],id=row[1],price=row[2],promo=row[5]||0;
+        var name=row[6]||id.slice(id.indexOf(' ')+1);
+        var base=name.replace(/\s*\((?:No )?Air Sus\)|\s*\(P[58](?: AWD)?\)/gi,'');
+        if(model==='EX30'||model==='EX30 Cross Country')base=/\bCore\b/i.test(base)?'CORE':'ULTRA';
+        var spec=guides.get(specKey(base));
+        var items=spec?spec.items.slice():[];
+        if(model==='XC60'&&/Ultra/i.test(name))items.unshift('에어 서스펜션 · 어댑티브 섀시');
+        if(model==='ES90'&&/Ultra/i.test(name)&&!/Performance/i.test(name)){
+          if(/No Air Sus/i.test(name)){
+            name=name.replace(/\s*\(No Air Sus\)/i,' (에어 서스펜션 미적용)');
+            items.unshift('투어링 섀시');
+          }else{
+            name+=' (에어 서스펜션 적용)';
+            items.unshift('에어 서스펜션 · 액티브 섀시');
+          }
+        }
+        if(model==='XC60')name=name.replace(/\(Air Sus\)/i,'(에어 서스펜션 적용)');
+        var notes=promo?['세제혜택 판매가 · 보조금 별도','기준가 '+won(price)+' · 프로모션 '+won(promo)]:['일반 판매가 · VAT 포함'];
+        var url='quotation.html?'+new URLSearchParams({model:model,year:'27',trim:id});
+        return trimCard(name,won(price-promo),'MY27',items,spec,notes,url);
+      }).join('')+'</div>';
+    }
+    if(!current.length||(/^(XC40|XC60|XC90)$/.test(key)&&!/^MY27/i.test(d.year))){
+      html+=(current.length?'<h3 class="trim-year-heading">MY26 트림·가격</h3>':'')+'<div class="cards trim-option-cards">'+d.trims.map(function(t){
+        var spec=guides.get(specKey(t[0]));
+        var items=spec?spec.items:t[3].filter(function(item){return !/선택\s*시|별도\s*선택|유상\s*옵션/.test(item);});
+        var notes=[];
+        if(key==='XC60'&&/^B5 AWD ULTRA (BRIGHT|DARK)$/i.test(t[0]))notes.push('에어 서스펜션 적용 차량 7,330만 원');
+        if(key==='S90'&&/^B5 ULTRA (BRIGHT|DARK)$/i.test(t[0]))notes.push('에어 서스펜션 적용 차량 7,390만 원');
+        return trimCard(t[0],t[1],t[2],items,spec,notes,'');
+      }).join('')+'</div>';
+    }
+    return html;
   }
   function notice(d){
     return '<div class="alert"><b>'+esc(d.year)+' 국내 판매 기준</b><br>실제 출고 차량은 생산 시점과 세부 사양에 따라 차이가 있을 수 있으므로 최종 계약 전 확인해주세요.</div>';
@@ -393,7 +432,7 @@
       .trim-base-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.trim-base-head b{font-size:12px}.trim-base-head span{padding:4px 7px;border-radius:999px;background:#dce7ec;color:#27495c;font-size:8px;font-weight:900}\
       .trim-base-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}.trim-base-grid div{position:relative;padding-left:15px;color:#30434e;font-size:9.5px;line-height:1.5}.trim-base-grid div:before{content:"✓";position:absolute;left:0;color:#244d63;font-weight:900}\
       .cards.trim-option-cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:stretch}.trim-option-card{display:flex;flex-direction:column}\
-      .trim-air-price{margin:5px 0;font-size:12px;line-height:1.5;color:inherit}\
+      .trim-year-heading{margin:16px 0 8px}.trim-quote-link{align-self:flex-start;margin-top:9px;font-weight:700;text-decoration:underline}.trim-air-price{margin:5px 0;font-size:12px;line-height:1.5;color:inherit}\
       .trim-difference-head{display:flex;align-items:flex-start;gap:7px;margin-top:10px;padding-top:11px;border-top:1px solid #e7ecef}.trim-difference-head strong{font-size:10px;line-height:1.45;color:#1a2d38}\
       .trim-difference-pill{flex:0 0 auto;padding:4px 7px;border-radius:999px;background:#e7eef2;color:#28495b;font-size:7px;font-weight:900}.trim-difference-pill.upgrade{background:#e7f1eb;color:#245438}.trim-difference-pill.style{background:#f0ebf4;color:#5b4268}.trim-difference-pill.power{background:#e9edf6;color:#334d7c}.trim-difference-pill.seat{background:#f4eee4;color:#755c2f}\
       .card ul.trim-option-list{margin-top:8px;padding-top:8px}.card ul.trim-option-list li{font-size:9.5px;line-height:1.55;margin:5px 0;color:#354751}.card ul.trim-option-list li:before{color:#244d63}\
@@ -408,7 +447,7 @@
     window.openModel=openModel;
     window.openAllTrims=openAllTrims;
     window.renderTrim=renderTrim;
-    document.documentElement.setAttribute('data-trim-option-detail','20261204-xc60-air-suspension');
+    document.documentElement.setAttribute('data-trim-option-detail','20261204-trim-price-sync');
   }
   install();
 })();
