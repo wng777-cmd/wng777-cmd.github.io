@@ -146,7 +146,7 @@ function renderEstimate(estimate){
  $("price").textContent=won(estimate.vehiclePrice);
  $("tax-discount").textContent=won(estimate.discount);
  $("net-price").textContent=won(estimate.netVehiclePrice);
- for(const [name,amount] of [["월 납입금",estimate.monthly],["예상 구매비용",estimate.total]]){
+ for(const [name,amount] of [["월 납입금",estimate.monthly],[estimate.product==="할부"?"예상 구매비용(할부 이자 제외)":"예상 구매비용",estimate.total]]){
   if(!Number.isSafeInteger(amount))continue;
   const row=document.createElement("div"),label=document.createElement("span"),value=document.createElement("strong");
   row.className="pair primary";
@@ -156,19 +156,18 @@ function renderEstimate(estimate){
   rows.append(row);
  }
  $("api-status").textContent=["예상 견적 · 실제 계약 시 최종 정산",estimate.assumptions].filter(Boolean).join(" · ");
- acceptVerifiedQuote(estimate);
+ acceptVerifiedQuote(estimate, 2000+Number($("year").value));
 }
 function quoteLimitMessage(input){
- const {product,year,model,powertrain}=input;
- if(product==="cash"&&powertrain==="ev")return "차량가는 확인할 수 있습니다. 현금 총액은 전기차 등록 조건 확인이 필요합니다.";
- if(product==="rent"&&model.startsWith("EX90 "))return "EX90 렌트는 해당 트림의 보험과 잔존가치 조건 확인이 필요합니다.";
- if(year===2027&&model==="XC40 B4 AWD Plus Bright"&&["loan","lease"].includes(product)){
-  return "XC40 Plus Bright 2027년식은 현금·일반 렌트 견적을 지원합니다.";
+ const {product,powertrain}=input;
+ if(product==="loan"&&powertrain==="ev"&&input.model!=="EX30 Single Motor Extended Range Core"){
+  return "현재 전기차 할부 예상 견적은 EX30 Core에서 제공됩니다. 다른 트림은 상담으로 확인해 주세요.";
  }
- if(product==="loan"&&input.downPayment>=Number($("net-price").textContent.replace(/[^0-9]/g,""))-20000000+1){
-  return "할부 견적은 선수금을 제외한 금융원금 2,000만 원부터 계산됩니다.";
+ if(product==="rent"&&input.model.startsWith("EX90 "))return "EX90 렌트는 해당 트림의 보험과 잔존가치 조건 확인이 필요합니다.";
+ if(product==="lease"&&input.year===2027&&input.model==="XC40 B4 AWD Plus Bright"){
+  return "XC40 Plus Bright 2027년식 리스는 적용 가능한 금융 조건을 상담으로 확인해 주세요.";
  }
- return "선택한 차량 또는 금융 조건은 예상 견적을 제공할 수 없습니다.";
+ return "선택한 연식·트림과 계약 조건의 예상 견적을 확인할 수 없습니다. 견적 상담에서 확인해 주세요.";
 }
 async function requestEstimate(){
  const selected=$("trim").value,year=$("year").value,product=products[$("method").textContent.trim()];
@@ -197,8 +196,15 @@ async function requestEstimate(){
   $("api-status").textContent="선수금·보증금·선납금은 0원 이상, 원 단위로 입력해 주세요.";
   return;
  }
+ if(product==="loan"&&Number($("net-price").textContent.replace(/[^0-9]/g,""))-input.downPayment<20000000){
+  $("api-status").textContent="할부 견적은 차량 가격에서 선수금을 뺀 금융원금이 2,000만 원 이상일 때 계산됩니다.";
+  $("quote-consult").hidden=false;
+  return;
+ }
  const controller=new AbortController();
  quoteRequest=controller;
+ let timedOut=false;
+ const timeout=setTimeout(()=>{timedOut=true;controller.abort();},12000);
  $("api-status").textContent="금융 서버에서 견적을 확인하고 있습니다.";
  try{
   const response=await fetch(quoteEndpoint,{
@@ -215,7 +221,12 @@ async function requestEstimate(){
   const estimate=await response.json();
   if(!controller.signal.aborted)renderEstimate(estimate);
  }catch(error){
-  if(!controller.signal.aborted)$("api-status").textContent="금융 서버 연결을 확인해 주세요.";
+  if(quoteRequest===controller&&(timedOut||!controller.signal.aborted)){
+   $("api-status").textContent="견적 응답을 받지 못했습니다. 구매 방식을 다시 눌러 재시도하거나 상담에서 확인해 주세요.";
+   $("quote-consult").hidden=false;
+  }
+ }finally{
+  clearTimeout(timeout);
  }
 }
 function scheduleEstimate(){
@@ -232,16 +243,76 @@ document.querySelectorAll("select,input,.tabs button").forEach(element=>{
 // Export only a verified, complete server quote; no fabricated monthly amount or partial quote.
 let exportQuote=null;
 function resetQuoteExport(){exportQuote=null;$("save-pdf").disabled=true;$("save-png").disabled=true;}
-function acceptVerifiedQuote(q){if(!q||q.verified!==true||q.complete!==true||q.bondStatus!=="excluded"||typeof q.vehicle!=="string"||!q.vehicle.trim()||typeof q.product!=="string"||!["현금","할부","리스","렌트"].includes(q.product)||typeof q.asOf!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(q.asOf)||!Array.isArray(q.items)||!q.items.length||!q.items.every(x=>x&&typeof x.label==="string"&&Number.isSafeInteger(x.amount))||(q.product==="현금"&&(!Number.isSafeInteger(q.total)||q.total<0))||(q.product!=="현금"&&(!Number.isSafeInteger(q.monthly)||q.monthly<=0))){resetQuoteExport();return false;}exportQuote=structuredClone(q);$("save-pdf").disabled=false;$("save-png").disabled=false;return true;}
+function acceptVerifiedQuote(q,year){if(!q||q.verified!==true||q.complete!==true||q.bondStatus!=="excluded"||typeof q.vehicle!=="string"||!q.vehicle.trim()||typeof q.product!=="string"||!["현금","할부","리스","렌트"].includes(q.product)||typeof q.asOf!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(q.asOf)||!Array.isArray(q.items)||!q.items.length||!q.items.every(x=>x&&typeof x.label==="string"&&Number.isSafeInteger(x.amount))||(q.product==="현금"&&(!Number.isSafeInteger(q.total)||q.total<0))||(q.product!=="현금"&&(!Number.isSafeInteger(q.monthly)||q.monthly<=0))){resetQuoteExport();return false;}exportQuote={...structuredClone(q),year};$("save-pdf").disabled=false;$("save-png").disabled=false;return true;}
 function exportRows(q){
- return [["차량",q.vehicle],["구매 방식",q.product+q.term],["견적 기준일",q.asOf],
+ return [["차량",q.vehicle],["연식",q.year+"년식"],["구매 방식",q.product+q.term],["견적 기준일",q.asOf],
   ...q.items.map(x=>[x.label,won(x.amount)]),
-  ...(q.total===undefined?[]:[["예상 구매비용",won(q.total)]]),
+  ...(q.total===undefined?[]:[[q.product==="할부"?"예상 구매비용(할부 이자 제외)":"예상 구매비용",won(q.total)]]),
   ...(q.monthly===undefined?[]:[["월 납입금",won(q.monthly)]]),
   ...(q.assumptions?[["계산 조건",q.assumptions]]:[])];
 }
 $("save-pdf").addEventListener("click",()=>{if(!exportQuote)return;const p=$("print-quote");p.replaceChildren();const h=document.createElement("h1");h.textContent="VOLVO 구매 견적서";p.append(h);for(const [k,v] of exportRows(exportQuote)){const row=document.createElement("div");row.className="pair";const a=document.createElement("span"),b=document.createElement("strong");a.textContent=k;b.textContent=v;row.append(a,b);p.append(row);}const note=document.createElement("p");note.textContent=$("bond-note").textContent;p.append(note);document.body.classList.add("printing");try{window.print()}finally{document.body.classList.remove("printing")}});
-$("save-png").addEventListener("click",async()=>{if(!exportQuote)return;const q=exportQuote,rows=exportRows(q),canvas=document.createElement("canvas");const height=260+rows.length*74;canvas.width=2400;canvas.height=height*2;const c=canvas.getContext("2d");if(!c)return;c.scale(2,2);c.fillStyle="#fff";c.fillRect(0,0,canvas.width,canvas.height);c.fillStyle="#172d40";c.fillRect(0,0,1200,100);c.fillStyle="#fff";c.font="bold 38px system-ui, sans-serif";c.fillText("VOLVO 구매 견적서",48,65);rows.forEach(([k,v],i)=>{const y=155+i*74;c.fillStyle="#52616b";c.font="26px system-ui,sans-serif";c.textAlign="left";c.fillText(k,48,y,470);c.fillStyle="#172d40";c.font="bold 28px system-ui,sans-serif";c.textAlign="right";c.fillText(v,1152,y,620);c.strokeStyle="#dce3e7";c.beginPath();c.moveTo(48,y+24);c.lineTo(1152,y+24);c.stroke();});c.textAlign="left";c.fillStyle="#52616b";c.font="22px system-ui,sans-serif";c.fillText($("bond-note").textContent,48,height-50);canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="VOLVO-quotation.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);},"image/png");});
+function wrapCanvasText(context,text,width){
+ const lines=[];
+ let line="";
+ for(const word of text.split(/\s+/)){
+  const next=line?line+" "+word:word;
+  if(line&&context.measureText(next).width>width){lines.push(line);line=word;}
+  else line=next;
+ }
+ if(line)lines.push(line);
+ return lines;
+}
+$("save-png").addEventListener("click",()=>{
+ if(!exportQuote)return;
+ const canvas=document.createElement("canvas"),context=canvas.getContext("2d");
+ if(!context)return;
+ const valueFont="bold 28px system-ui,sans-serif";
+ context.font=valueFont;
+ const rows=exportRows(exportQuote).map(([label,value])=>[label,wrapCanvasText(context,value,620)]);
+ const rowHeight=lines=>40+34*Math.max(1,lines.length);
+ const height=230+rows.reduce((sum,[,lines])=>sum+rowHeight(lines),0);
+ canvas.width=2400;
+ canvas.height=height*2;
+ context.scale(2,2);
+ context.fillStyle="#fff";
+ context.fillRect(0,0,1200,height);
+ context.fillStyle="#172d40";
+ context.fillRect(0,0,1200,100);
+ context.fillStyle="#fff";
+ context.font="bold 38px system-ui,sans-serif";
+ context.fillText("VOLVO 구매 견적서",48,65);
+ let y=148;
+ for(const [label,lines] of rows){
+  context.textAlign="left";
+  context.fillStyle="#52616b";
+  context.font="26px system-ui,sans-serif";
+  context.fillText(label,48,y,470);
+  context.textAlign="right";
+  context.fillStyle="#172d40";
+  context.font=valueFont;
+  lines.forEach((line,index)=>context.fillText(line,1152,y+34*index,620));
+  context.strokeStyle="#dce3e7";
+  const separator=y+rowHeight(lines)-50;
+  context.beginPath();
+  context.moveTo(48,separator);
+  context.lineTo(1152,separator);
+  context.stroke();
+  y+=rowHeight(lines);
+ }
+ context.textAlign="left";
+ context.fillStyle="#52616b";
+ context.font="22px system-ui,sans-serif";
+ context.fillText($("bond-note").textContent,48,height-50);
+ canvas.toBlob(blob=>{
+  if(!blob){$("api-status").textContent="이미지 저장에 실패했습니다. 다시 시도해 주세요.";return;}
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;
+  link.download="VOLVO-quotation.png";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ },"image/png");
+});
 
 const linkedModel=new URLSearchParams(location.search).get("model");
 if(linkedModel&&[...$("model").options].some(option=>option.value===linkedModel)){
