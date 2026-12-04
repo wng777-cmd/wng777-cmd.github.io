@@ -9,6 +9,14 @@ function wrapFunctions(){if(window.__finalUxWrapped)return;if(typeof window.open
 function installQuickNav(){const hamb=document.querySelector('.hamb');if(!hamb||document.querySelector('.mobile-quick-nav'))return;const mp=document.querySelector('.mobile-profile');if(mp&&!mp.id)mp.id='mobile-contact';hamb.removeAttribute('onclick');hamb.setAttribute('aria-label','빠른 메뉴 열기');hamb.setAttribute('aria-expanded','false');const menu=document.createElement('div');menu.className='mobile-quick-nav';menu.setAttribute('aria-hidden','true');menu.innerHTML='<a href="#lineup">모델 라인업</a><button type="button" data-open-trims>트림·가격</button><a href="#dark-guide">Dark 테마</a><a href="#colors">컬러</a><a href="#service">서비스센터</a><a href="#mobile-contact">상담</a>';const top=document.querySelector('.top');if(top&&top.parentNode)top.parentNode.insertBefore(menu,top.nextSibling);function open(v){menu.classList.toggle('open',v);menu.setAttribute('aria-hidden',v?'false':'true');hamb.setAttribute('aria-expanded',v?'true':'false');hamb.setAttribute('aria-label',v?'빠른 메뉴 닫기':'빠른 메뉴 열기');hamb.textContent=v?'×':'☰'}hamb.addEventListener('click',function(e){e.stopPropagation();open(!menu.classList.contains('open'))});menu.addEventListener('click',function(e){if(e.target.closest('[data-open-trims]')){open(false);if(typeof window.openAllTrims==='function')window.openAllTrims();return}if(e.target.closest('a'))open(false)});document.addEventListener('click',function(e){if(menu.classList.contains('open')&&!menu.contains(e.target)&&e.target!==hamb)open(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){open(false);hamb.focus()}});window.addEventListener('resize',function(){if(innerWidth>1080)open(false)})}
 function loadWarrantyGuide(){if(document.querySelector('script[data-warranty-guide-loader]'))return;const s=document.createElement('script');s.src='scripts/site-warranty-guide-20260821.js?v=20260821warranty1';s.setAttribute('data-warranty-guide-loader','1');document.body.appendChild(s)}
 function harden(){const c=document.querySelector('.close');if(c)c.setAttribute('aria-label','상세 안내 닫기');document.documentElement.setAttribute('data-site-final-ux','20260821-2')}
-function start(){wrapFunctions();installQuickNav();harden();loadWarrantyGuide()}
+function installModelQuoteLinks(){
+ document.addEventListener('click',function(e){
+  const trigger=e.target.closest('button[onclick]');
+  const match=trigger?.getAttribute('onclick')?.match(/^openModel\(['"]([^'"]+)['"]\)$/);
+  if(!match)return;
+  requestAnimationFrame(function(){appendModelCta(match[1])});
+ });
+}
+function start(){wrapFunctions();installModelQuoteLinks();installQuickNav();harden();loadWarrantyGuide()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
