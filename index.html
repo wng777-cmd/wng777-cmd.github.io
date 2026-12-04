@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="20261204-wide-home-actions" name="site-release"/>
+<meta content="20261204-home-navigation" name="site-release"/>
 <script src="scripts/site-version-guard.js?v=20260903interior1"></script>
 <meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control"/>
 <meta content="no-cache" http-equiv="Pragma"/>
@@ -32,6 +32,9 @@
 @media(max-width:700px){.trim-toggle{font-size:9px}.trim-card:hover{transform:none}.model img{object-position:center 58%}.model[data-model="EX30CC"] img{object-position:center 80%}}
 </style>
 <style id="home-actions-style">
+.top .nav a.dark-nav{color:#fff!important;font-weight:inherit}
+.tools .tile[id]{scroll-margin-top:90px}
+@media(max-width:700px){.tools .tile[id]{scroll-margin-top:76px}}
 .home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;padding:9px max(24px,4.5vw);background:#f3f5f6;border-bottom:1px solid #dce3e7}
 .home-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:36px;min-width:0;padding:5px 13px;border:1px solid #b9c8d3;border-radius:6px;background:#fff;color:#172d40;text-decoration:none;white-space:nowrap;font-size:13px;font-weight:700}
 .home-actions a.primary{background:#172d40;border-color:#172d40;color:#fff}
@@ -46,7 +49,7 @@
 <header class="top">
 <img alt="VOLVO" src="assets/img02.webp"/>
 <nav class="nav">
-<a href="#lineup">모델 라인업</a><a href="#tools">트림·가격</a><a href="#tools">모델 비교</a><a href="#tools">볼보 기술</a><a href="#colors">컬러</a><a href="#tools">액세서리</a><a href="#service">서비스센터</a>
+<a href="#lineup">모델 라인업</a><a href="#tool-trims">트림·가격</a><a href="#tool-compare">모델 비교</a><a href="#tool-technology">볼보 기술</a><a href="#colors">컬러</a><a href="#tool-accessories">액세서리</a><a href="#service">서비스센터</a>
 </nav>
 <button class="hamb" aria-label="빠른 메뉴 열기">☰</button>
 </header>
@@ -66,14 +69,14 @@
 <div class="profile-actions">
 <div class="profile-info"><div class="profile-location">⌖ 볼보자동차 강남신사 전시장</div><div class="profile-phone">☎ 010-2650-3211</div></div>
 <a class="profile-btn" href="tel:01026503211">☎ 전화 상담하기</a>
-<a class="profile-btn kakao" href="http://qr.kakao.com/talk/2LfLSm9DLJcfVv19vfXeS5R1AHQ-">TALK 카카오톡 상담</a>
+<a class="profile-btn kakao" href="https://qr.kakao.com/talk/2LfLSm9DLJcfVv19vfXeS5R1AHQ-">TALK 카카오톡 상담</a>
 </div>
 </aside>
 </section>
 <section class="mobile-profile">
 <div class="mp-top"><img alt="이민웅" src="assets/img03.webp"/><div class="mp-copy"><small>VOLVO SALES CONSULTANT</small><h3>이민웅</h3><p>복잡한 정보는 간결하게, 필요한 내용은 정확하게 안내합니다.</p></div></div>
 <div class="mp-info"><span>⌖ 강남신사 전시장</span><strong>☎ 010-2650-3211</strong></div>
-<div class="mp-actions"><a class="mp-call" href="tel:01026503211">☎ 전화 상담</a><a class="mp-kakao" href="http://qr.kakao.com/talk/2LfLSm9DLJcfVv19vfXeS5R1AHQ-">TALK 카카오톡</a></div>
+<div class="mp-actions"><a class="mp-call" href="tel:01026503211">☎ 전화 상담</a><a class="mp-kakao" href="https://qr.kakao.com/talk/2LfLSm9DLJcfVv19vfXeS5R1AHQ-">TALK 카카오톡</a></div>
 </section>
 
 <section class="section" id="lineup">
@@ -107,10 +110,10 @@
 <div class="qitem"><b>T8 / ELECTRIC</b><small>T8은 플러그인 하이브리드, EX·ES는 순수 전기차 라인업</small></div>
 </div>
 <section class="tools" id="tools">
-<article class="tile" style="--img:url('https://www.volvocars.com/images/cs/v3/assets/blt0feaa88e629251fc/blt3be30db3bfc830c5/67924bd1e0c4532ac4dce3ac/Bento_1-4x5.jpg?branch=prod_alias&amp;format=auto&amp;iar=0&amp;quality=85&amp;w=1920')"><div class="ey">01 · PRICE &amp; TRIM</div><h3>트림·가격 한눈에 보기</h3><p>MY26·MY27를 구분하고, 같은 모델 안에서 가격 차이를 빠르게 확인합니다.</p><button onclick="openAllTrims()">전체 트림 보기 →</button></article>
-<article class="tile" style="--img:url('assets/og-es90-clean.jpg')"><div class="ey">02 · LINEUP COMPARE</div><h3>모델 선택 빠르게 비교</h3><p>경쟁차가 아니라 공식 볼보 라인업끼리 용도와 가격대를 간단히 비교합니다.</p><button onclick="openCompare()">모델 비교 →</button></article>
-<article class="tile" style="--img:url('https://www.volvocars.com/images/cs/v3/assets/blt0feaa88e629251fc/bltbc97baafd9dfaf84/6967951a15c4cd7f889433f5/bento1-1.jpg?branch=prod_alias&amp;format=auto&amp;iar=0&amp;quality=85&amp;w=1920')"><div class="ey">03 · SMART TECHNOLOGY</div><h3>볼보 기술, 쉽게 이해하기</h3><p>TMAP·주행 보조·전기차 기능 등 실제 사용에서 체감되는 기능만 간결하게 설명합니다.</p><button onclick="openTech()">기술 보기 →</button></article>
-<article class="tile" style="--img:url('https://www.volvocars.com/images/cs/v3/assets/blt0feaa88e629251fc/blt1187c111a71ae018/6849135314f6c3412c4cf5ee/Exterior-bento-front-4x5-XC40-mhev.jpg?branch=prod_alias&amp;format=auto&amp;iar=0&amp;quality=85&amp;w=1920')"><div class="ey">04 · ACCESSORIES</div><h3>액세서리 안내</h3><p>적재·아웃도어, 보호, 스타일링 등 모델별 대표 액세서리를 목적별로 정리했습니다.</p><button onclick="openAccessories()">액세서리 보기 →</button></article>
+<article class="tile" id="tool-trims" style="--img:url('https://www.volvocars.com/images/cs/v3/assets/blt0feaa88e629251fc/blt3be30db3bfc830c5/67924bd1e0c4532ac4dce3ac/Bento_1-4x5.jpg?branch=prod_alias&amp;format=auto&amp;iar=0&amp;quality=85&amp;w=1920')"><div class="ey">01 · PRICE &amp; TRIM</div><h3>트림·가격 한눈에 보기</h3><p>MY26·MY27를 구분하고, 같은 모델 안에서 가격 차이를 빠르게 확인합니다.</p><button onclick="openAllTrims()">전체 트림 보기 →</button></article>
+<article class="tile" id="tool-compare" style="--img:url('assets/og-es90-clean.jpg')"><div class="ey">02 · LINEUP COMPARE</div><h3>모델 선택 빠르게 비교</h3><p>경쟁차가 아니라 공식 볼보 라인업끼리 용도와 가격대를 간단히 비교합니다.</p><button onclick="openCompare()">모델 비교 →</button></article>
+<article class="tile" id="tool-technology" style="--img:url('https://www.volvocars.com/images/cs/v3/assets/blt0feaa88e629251fc/bltbc97baafd9dfaf84/6967951a15c4cd7f889433f5/bento1-1.jpg?branch=prod_alias&amp;format=auto&amp;iar=0&amp;quality=85&amp;w=1920')"><div class="ey">03 · SMART TECHNOLOGY</div><h3>볼보 기술, 쉽게 이해하기</h3><p>TMAP·주행 보조·전기차 기능 등 실제 사용에서 체감되는 기능만 간결하게 설명합니다.</p><button onclick="openTech()">기술 보기 →</button></article>
+<article class="tile" id="tool-accessories" style="--img:url('https://www.volvocars.com/images/cs/v3/assets/blt0feaa88e629251fc/blt1187c111a71ae018/6849135314f6c3412c4cf5ee/Exterior-bento-front-4x5-XC40-mhev.jpg?branch=prod_alias&amp;format=auto&amp;iar=0&amp;quality=85&amp;w=1920')"><div class="ey">04 · ACCESSORIES</div><h3>액세서리 안내</h3><p>적재·아웃도어, 보호, 스타일링 등 모델별 대표 액세서리를 목적별로 정리했습니다.</p><button onclick="openAccessories()">액세서리 보기 →</button></article>
 </section>
 <section class="color-section" id="colors">
 <div class="color-wrap">
@@ -134,7 +137,7 @@
 <div class="regions" id="regions"></div><div class="sr" id="sr">지역을 선택해주세요.</div>
 </section>
 <footer class="footer"><b>VOLVO PERSONAL GUIDE</b><span>Sales Consultant 이민웅</span><span>☎ 010-2650-3211</span></footer>
-<div class="floating-contact"><div class="floating-person"><img alt="" src="assets/img03.webp"/><span><b>이민웅</b><small>Volvo Sales Consultant</small></span></div><a href="tel:01026503211">전화 상담</a><a class="fkakao" href="http://qr.kakao.com/talk/2LfLSm9DLJcfVv19vfXeS5R1AHQ-">카카오톡 상담</a></div>
+<div class="floating-contact"><div class="floating-person"><img alt="" src="assets/img03.webp"/><span><b>이민웅</b><small>Volvo Sales Consultant</small></span></div><a href="tel:01026503211">전화 상담</a><a class="fkakao" href="https://qr.kakao.com/talk/2LfLSm9DLJcfVv19vfXeS5R1AHQ-">카카오톡 상담</a></div>
 <div class="modal" id="m" onclick="if(event.target===this)closeM()"><div class="box"><div class="mh"><button class="close" onclick="closeM()">×</button><small id="mk"></small><h2 id="mt"></h2><small id="ms"></small></div><div class="body" id="mbody"></div></div></div>
 <script src="scripts/site-pdf-refresh.js?v=20260903interior1"></script>
 <script src="scripts/site-pdf-ui-v2.js?v=20260821final1"></script>
