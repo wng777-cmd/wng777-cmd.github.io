@@ -32,6 +32,10 @@
         },
         {
           "ok": true,
+          "label": "category all shows models"
+        },
+        {
+          "ok": true,
           "label": "category suv shows models"
         },
         {
@@ -1284,6 +1288,10 @@
         {
           "ok": true,
           "label": "category buttons present"
+        },
+        {
+          "ok": true,
+          "label": "category all shows models"
         },
         {
           "ok": true,
