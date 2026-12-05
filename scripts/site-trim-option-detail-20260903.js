@@ -115,14 +115,14 @@
           '블랙 그릴·미러·윈도 데코·루프 레일 · 21인치 휠(275/40R21)'
         ]},
         'T8 AWD ULTRA BRIGHT':{kind:'power',title:'B6 ULTRA BRIGHT 대비 파워트레인 변경',items:[
-          '462마력 T8 AWD 플러그인 하이브리드 · 순수 전기주행 최대 56km',
+          'T8 AWD 플러그인 하이브리드 · 순수 전기주행 최대 56km',
           '에어 서스펜션·어댑티브 샤시 · Nappa',
           '앞좌석 사이드 서포트·마사지·통풍 · 뒷좌석 선 블라인드',
           'Bowers & Wilkins 프리미엄 사운드 · 서브우퍼',
           'Bright 외관 테마 · 21인치 휠(275/40R21)'
         ]},
         'T8 AWD ULTRA DARK':{kind:'style',title:'T8 ULTRA BRIGHT와 동일 가격 · Dark 외관',items:[
-          '462마력 T8 AWD PHEV · 순수 전기주행 최대 56km',
+          'T8 AWD PHEV · 순수 전기주행 최대 56km',
           '에어 서스펜션·Nappa·마사지·통풍·뒷좌석 선 블라인드',
           'Bowers & Wilkins 프리미엄 사운드 · 서브우퍼',
           '블랙 그릴·미러·윈도 데코·루프 레일 · 21인치 휠(275/40R21)'
@@ -351,10 +351,26 @@
   function specKey(name){
     return name.toUpperCase().replace(/[^A-Z0-9]/g,'');
   }
-  function trimCard(name,price,badge,items,spec,priceNotes,quoteUrl){
+  function performance(key,name){
+    var trim=specKey(name);
+    if(trim.startsWith('T8'))return ['엔진 최고출력 317 PS','AWD · 플러그인 하이브리드'];
+    if(key==='EX30CC')return ['모터 최고출력 428 PS','AWD · 트윈 모터'];
+    if(key==='EX30')return ['모터 최고출력 272 PS','RWD · 싱글 모터'];
+    if(key==='EX90'||key==='ES90'){
+      if(trim.startsWith('SINGLEMOTOR'))return ['모터 최고출력 333 PS','RWD · 싱글 모터'];
+      return ['시스템 최고출력 '+(trim.includes('PERFORMANCE')?680:456)+' PS','AWD · 트윈 모터'];
+    }
+    if(trim.startsWith('B4'))return ['엔진 최고출력 197 PS','AWD · 마일드 하이브리드'];
+    if(trim.startsWith('B6'))return ['엔진 최고출력 300 PS','AWD · 마일드 하이브리드'];
+    if(trim.startsWith('B5'))return ['엔진 최고출력 250 PS',(key==='S90'?'FWD':'AWD')+' · 마일드 하이브리드'];
+    return null;
+  }
+  function trimCard(key,name,price,badge,items,spec,priceNotes,quoteUrl){
     var kind=spec?spec.kind:'base';
+    var power=performance(key,name);
     return '<article class="card trim-option-card '+(badge==='추천'?'rec':'')+'">'+
       '<span class="badge">'+esc(badge)+'</span><h3>'+esc(name)+'</h3><div class="price">'+esc(price)+'</div>'+
+      (power?'<p class="trim-performance"><strong>'+esc(power[0])+'</strong><span>'+esc(power[1])+'</span></p>':'')+
       (priceNotes.length?'<p class="trim-air-price">'+priceNotes.map(esc).join('<br>')+'</p>':'')+
       '<div class="trim-difference-head"><span class="trim-difference-pill '+esc(kind)+'">'+esc(kindLabel(kind))+'</span><strong>주요 구성</strong></div>'+
       '<ul class="trim-option-list">'+items.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
@@ -387,7 +403,7 @@
         if(model==='XC60')name=name.replace(/\(Air Sus\)/i,'(에어 서스펜션 적용)');
         var notes=promo?['세제혜택 판매가 · 보조금 별도','기준가 '+won(price)+' · 프로모션 '+won(promo)]:['일반 판매가 · VAT 포함'];
         var url='quotation.html?'+new URLSearchParams({model:model,year:'27',trim:id});
-        return trimCard(name,won(price-promo),'MY27',items,spec,notes,url);
+        return trimCard(key,name,won(price-promo),'MY27',items,spec,notes,url);
       }).join('')+'</div>';
     }
     if(!current.length||(/^(XC40|XC60|XC90)$/.test(key)&&!/^MY27/i.test(d.year))){
@@ -397,7 +413,7 @@
         var notes=[];
         if(key==='XC60'&&/^B5 AWD ULTRA (BRIGHT|DARK)$/i.test(t[0]))notes.push('에어 서스펜션 적용 차량 7,330만 원');
         if(key==='S90'&&/^B5 ULTRA (BRIGHT|DARK)$/i.test(t[0]))notes.push('에어 서스펜션 적용 차량 7,390만 원');
-        return trimCard(t[0],t[1],t[2],items,spec,notes,'');
+        return trimCard(key,t[0],t[1],t[2],items,spec,notes,'');
       }).join('')+'</div>';
     }
     return html;
@@ -432,7 +448,7 @@
       .trim-base-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.trim-base-head b{font-size:12px}.trim-base-head span{padding:4px 7px;border-radius:999px;background:#dce7ec;color:#27495c;font-size:8px;font-weight:900}\
       .trim-base-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}.trim-base-grid div{position:relative;padding-left:15px;color:#30434e;font-size:9.5px;line-height:1.5}.trim-base-grid div:before{content:"✓";position:absolute;left:0;color:#244d63;font-weight:900}\
       .cards.trim-option-cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:stretch}.trim-option-card{display:flex;flex-direction:column}\
-      .trim-year-heading{margin:16px 0 8px}.trim-quote-link{align-self:flex-start;margin-top:9px;font-weight:700;text-decoration:underline}.trim-air-price{margin:5px 0;font-size:12px;line-height:1.5;color:inherit}\
+      .trim-performance{display:flex;flex-wrap:wrap;gap:3px 10px;margin:8px 0 2px;font-size:12px;line-height:1.5;color:inherit}.trim-performance strong{font-weight:750}.trim-year-heading{margin:16px 0 8px}.trim-quote-link{align-self:flex-start;margin-top:9px;font-weight:700;text-decoration:underline}.trim-air-price{margin:5px 0;font-size:12px;line-height:1.5;color:inherit}\
       .trim-difference-head{display:flex;align-items:flex-start;gap:7px;margin-top:10px;padding-top:11px;border-top:1px solid #e7ecef}.trim-difference-head strong{font-size:10px;line-height:1.45;color:#1a2d38}\
       .trim-difference-pill{flex:0 0 auto;padding:4px 7px;border-radius:999px;background:#e7eef2;color:#28495b;font-size:7px;font-weight:900}.trim-difference-pill.upgrade{background:#e7f1eb;color:#245438}.trim-difference-pill.style{background:#f0ebf4;color:#5b4268}.trim-difference-pill.power{background:#e9edf6;color:#334d7c}.trim-difference-pill.seat{background:#f4eee4;color:#755c2f}\
       .card ul.trim-option-list{margin-top:8px;padding-top:8px}.card ul.trim-option-list li{font-size:9.5px;line-height:1.55;margin:5px 0;color:#354751}.card ul.trim-option-list li:before{color:#244d63}\
@@ -447,7 +463,7 @@
     window.openModel=openModel;
     window.openAllTrims=openAllTrims;
     window.renderTrim=renderTrim;
-    document.documentElement.setAttribute('data-trim-option-detail','20261204-trim-price-sync');
+    document.documentElement.setAttribute('data-trim-option-detail','20261205-trim-power');
   }
   install();
 })();

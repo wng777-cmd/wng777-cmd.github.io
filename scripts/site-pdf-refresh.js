@@ -46,7 +46,7 @@
       .then(function(){return addScript('scripts/site-aurora-silver-tone-20260901.js?v=20260901a1','data-aurora-silver-tone');})
       .then(function(){return addScript('scripts/site-source-copy-cleanup-20260826.js?v=20260826source2','data-source-copy-cleanup');})
       .then(function(){return addScript('scripts/site-my27-price-table.js?v=20261204-trim-price-sync','data-my27-price-table');})
-      .then(function(){return addScript('scripts/site-trim-option-detail-20260903.js?v=20261204-trim-price-sync','data-trim-option-detail');})
+      .then(function(){return addScript('scripts/site-trim-option-detail-20260903.js?v=20261205-trim-power','data-trim-option-detail');})
       .then(function(){return addScript('scripts/site-ex30-my27-interior-hotfix-20260906.js?v=20260906interior2','data-ex30-my27-interior-hotfix');})
       .then(function(){return addScript('scripts/site-vehicle-dimensions-20261007.js?v=20261204-trim-price-sync2','data-vehicle-dimensions');})
       .then(function(){document.documentElement.setAttribute('data-stable-loader','20261007-dimensions1');})
