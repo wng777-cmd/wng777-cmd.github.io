@@ -163,10 +163,7 @@ function renderEstimate(estimate){
  acceptVerifiedQuote(estimate, 2000+Number($("year").value));
 }
 function quoteLimitMessage(input){
- const {product,powertrain}=input;
- if(product==="loan"&&powertrain==="ev"&&input.model!=="EX30 Single Motor Extended Range Core"){
-  return "현재 전기차 할부 예상 견적은 EX30 Core에서 제공됩니다. 다른 트림은 상담으로 확인해 주세요.";
- }
+ const {product}=input;
  if(product==="rent"&&input.model.startsWith("EX90 "))return "EX90 렌트는 해당 트림의 보험과 잔존가치 조건 확인이 필요합니다.";
  if(product==="lease"&&input.year===2027&&input.model==="XC40 B4 AWD Plus Bright"){
   return "XC40 Plus Bright 2027년식 리스는 적용 가능한 금융 조건을 상담으로 확인해 주세요.";
