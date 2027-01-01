@@ -41,11 +41,11 @@ EX90:{year:'MY27',power:'Twin Motor / Twin Motor Performance',note:'6·7인승�
 ['Twin Motor Performance ULTRA · 6-Seater','1억 2,320만 원','Performance',['Twin Motor Performance','ULTRA 구성','6인승']]
 ]},
 ES90:{year:'MY27',power:'Single Motor Extended Range / Twin Motor / Performance',note:'주행거리·AWD·성능 중 우선순위를 고를 수 있는 전기 세단',trims:[
-['Single Motor Extended Range PLUS','7,294만 원','효율형',['Single Motor Extended Range','PLUS 구성','후륜 기반']],
-['Single Motor Extended Range ULTRA','8,055만 원','상위형',['Single Motor Extended Range','ULTRA 구성','에어 서스펜션 선택 시 8,341만 원']],
+['Single Motor Extended Range PLUS','7,384만 원','효율형',['Single Motor Extended Range','PLUS 구성','후륜 기반']],
+['Single Motor Extended Range ULTRA','8,184만 원','상위형',['Single Motor Extended Range','ULTRA 구성','에어 서스펜션 선택 시 8,484만 원']],
 ['Twin Motor PLUS','7,960만 원','AWD',['Twin Motor','PLUS 구성','AWD']],
-['Twin Motor ULTRA','8,741만 원','추천',['Twin Motor','ULTRA 구성','에어 서스펜션 선택 시 9,041만 원']],
-['Twin Motor Performance ULTRA','9,541만 원','Performance',['Twin Motor Performance','ULTRA 구성','AWD 고성능']]
+['Twin Motor ULTRA','8,884만 원','추천',['Twin Motor','ULTRA 구성','에어 서스펜션 선택 시 9,184만 원']],
+['Twin Motor Performance ULTRA','9,684만 원','Performance',['Twin Motor Performance','ULTRA 구성','AWD 고성능']]
 ]}
 };
 const names={XC40:'XC40',XC60:'XC60',XC90:'XC90',S90:'S90',V60CC:'V60 Cross Country',EX30:'EX30',EX30CC:'EX30 Cross Country',EX90:'EX90',ES90:'ES90'};

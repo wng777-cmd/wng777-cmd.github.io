@@ -305,7 +305,7 @@
           '투어링 샤시 · 파노라믹 글라스 루프',
           '20인치 7-스포크 에어로 휠 · 앞 245/50R20 · 뒤 275/45R20'
         ]},
-        'Single Motor Extended Range ULTRA':{kind:'upgrade',title:'Single Motor PLUS 대비 +761만 원 · 트림별 기본 사양',items:[
+        'Single Motor Extended Range ULTRA':{kind:'upgrade',title:'Single Motor PLUS 대비 추가되는 기본 사양',items:[
           'High-Definition Pixel 헤드램프 · 소프트 도어 클로징',
           'Nappa 가죽 · 앞좌석 전동 사이드 서포트·마사지',
           '앞/뒤 통풍시트 · 뒷좌석 전동시트',
@@ -313,13 +313,13 @@
           'Bowers & Wilkins · 앞좌석 헤드레스트 스피커 · 크롬 패키지',
           '21인치 5-스포크 에어로 휠 · 앞 245/45R21 · 뒤 275/40R21',
         ]},
-        'Twin Motor PLUS':{kind:'power',title:'Single Motor PLUS 대비 +666만 원 · 파워트레인 변경',items:[
+        'Twin Motor PLUS':{kind:'power',title:'Single Motor PLUS 대비 +576만 원 · 파워트레인 변경',items:[
           '456마력 Twin Motor AWD · 1회 충전 최대 520km',
           'LED · Nordico · Bose 프리미엄 사운드',
           '투어링 샤시 · 파노라믹 글라스 루프',
           '20인치 7-스포크 에어로 휠 · 앞 245/50R20 · 뒤 275/45R20'
         ]},
-        'Twin Motor ULTRA':{kind:'power',title:'Twin Motor PLUS 대비 +781만 원 · Ultra 기본 사양',items:[
+        'Twin Motor ULTRA':{kind:'power',title:'Twin Motor PLUS 대비 추가되는 Ultra 기본 사양',items:[
           '456마력 Twin Motor AWD · 1회 충전 최대 520km',
           'HD Pixel · 소프트 도어 클로징 · Nappa · 앞좌석 마사지',
           '앞/뒤 통풍 · 뒷좌석 전동시트 · 일렉트로크로믹 루프',
@@ -327,7 +327,7 @@
           'Bowers & Wilkins · 헤드레스트 스피커 · 크롬 패키지',
           '21인치 5-스포크 에어로 휠 · 앞 245/45R21 · 뒤 275/40R21',
         ]},
-        'Twin Motor Performance ULTRA':{kind:'power',title:'Twin Motor ULTRA 대비 +800만 원 · 성능·샤시·휠 변경',items:[
+        'Twin Motor Performance ULTRA':{kind:'power',title:'Twin Motor ULTRA 대비 성능·샤시·휠 변경',items:[
           '680마력 Twin Motor Performance AWD · 106kWh · 0→100km/h 4.0초',
           '에어 서스펜션 · 어댑티브 샤시 기본 적용',
           'HD Pixel · Nappa · 마사지 · 앞/뒤 통풍 · 뒷좌석 전동시트',
@@ -463,7 +463,7 @@
     window.openModel=openModel;
     window.openAllTrims=openAllTrims;
     window.renderTrim=renderTrim;
-    document.documentElement.setAttribute('data-trim-option-detail','20261205-trim-power');
+    document.documentElement.setAttribute('data-trim-option-detail','20270101-ev-prices-1');
   }
   install();
 })();

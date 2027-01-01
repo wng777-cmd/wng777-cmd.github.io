@@ -114,32 +114,32 @@
         'Performance는 680마력 AWD 최상위 성능 구성'
       ];
       trimGuides.ES90.trims['Single Motor Extended Range PLUS']={kind:'base',title:'Single PLUS — 가장 합리적인 장거리형',items:[
-        '7,294만 원 · 333마력 · 후륜구동(RWD)',
+        '7,384만 원 · 333마력 · 후륜구동(RWD)',
         '92kWh 배터리 · 800V 시스템',
         'Bose 14스피커 프리미엄 사운드',
         '가격과 효율·주행거리 우선 고객에게 적합'
       ]};
-      trimGuides.ES90.trims['Single Motor Extended Range ULTRA']={kind:'upgrade',title:'Single PLUS 대비 +761만 원 — 효율 + 럭셔리',items:[
-        '8,055만 원 · Single Motor 성능은 PLUS와 동일',
+      trimGuides.ES90.trims['Single Motor Extended Range ULTRA']={kind:'upgrade',title:'Single PLUS 대비 +800만 원 — 효율 + 럭셔리',items:[
+        '8,184만 원 · Single Motor 성능은 PLUS와 동일',
         'Bowers & Wilkins 25스피커 · 1,610W 프리미엄 사운드',
         '앞·뒷좌석 통풍시트 · 일렉트로크로믹 글라스 루프 등 고급 편의사양 강화',
-        '듀얼 챔버 에어 서스펜션 선택 가능 · 적용 시 8,341만 원'
+        '듀얼 챔버 에어 서스펜션 선택 가능 · 적용 시 8,484만 원'
       ]};
       trimGuides.ES90.trims['Twin Motor PLUS']={kind:'power',title:'Single과 다른 핵심 — 456마력 AWD',items:[
         '7,960만 원 · 456마력 · 사륜구동(AWD)',
         '106kWh 배터리 · 800V 시스템',
-        'Single Ultra보다 95만 원 낮은 가격으로 AWD·출력 강화',
+        'Single Ultra(일반 서스펜션)보다 224만 원 낮은 가격으로 AWD·출력 강화',
         '고급 옵션보다 구동성능과 가격 균형을 중시할 때 적합'
       ]};
-      trimGuides.ES90.trims['Twin Motor ULTRA']={kind:'upgrade',title:'Twin PLUS 대비 +781만 원 — AWD + 럭셔리',items:[
-        '8,741만 원 · 456마력 AWD',
+      trimGuides.ES90.trims['Twin Motor ULTRA']={kind:'upgrade',title:'Twin PLUS 대비 +924만 원 — AWD + 럭셔리',items:[
+        '8,884만 원 · 456마력 AWD',
         'Bowers & Wilkins 25스피커 · 1,610W',
         '앞·뒷좌석 통풍시트 · 일렉트로크로믹 글라스 루프 등 Ultra 고급사양',
-        '듀얼 챔버 에어 서스펜션 선택 가능 · 적용 시 9,041만 원',
+        '듀얼 챔버 에어 서스펜션 선택 가능 · 적용 시 9,184만 원',
         '성능과 편의사양을 함께 원하는 균형형 선택'
       ]};
-      trimGuides.ES90.trims['Twin Motor Performance ULTRA']={kind:'power',title:'Twin ULTRA 대비 +800만 원 — 680마력 최상위',items:[
-        '9,541만 원 · 680마력 AWD',
+      trimGuides.ES90.trims['Twin Motor Performance ULTRA']={kind:'power',title:'Twin ULTRA(일반 서스펜션) 대비 +800만 원 — 680마력 최상위',items:[
+        '9,684만 원 · 680마력 AWD',
         'Ultra 고급 편의사양 유지',
         '듀얼 챔버 에어 서스펜션 기본 적용',
         'ES90에서 성능과 사양을 모두 최우선으로 하는 구성'
@@ -149,11 +149,11 @@
     if(models.ES90){
       models.ES90.note='Single = 효율·가격 · Twin = 456마력 AWD · Ultra = 고급 편의사양 · Performance = 680마력 최상위';
       models.ES90.trims=[
-        ['Single Motor Extended Range PLUS','7,294만 원','효율형',['333마력 RWD · 92kWh · 800V','Bose 14스피커 프리미엄 사운드','가격·효율·주행거리 중심의 기본 선택']],
-        ['Single Motor Extended Range ULTRA','8,055만 원','럭셔리',['Single Plus 대비 +761만 원','B&W 25스피커 1,610W · 앞/뒤 통풍 · 일렉트로크로믹 루프','에어 서스펜션 선택 가능 · 적용 시 8,341만 원']],
-        ['Twin Motor PLUS','7,960만 원','AWD',['456마력 AWD · 106kWh · 800V','Single Ultra보다 95만 원 낮은 가격','고급 옵션보다 AWD·출력을 우선하는 선택']],
-        ['Twin Motor ULTRA','8,741만 원','추천',['Twin Plus 대비 +781만 원','456마력 AWD + B&W·통풍·일렉트로크로믹 루프','에어 서스펜션 선택 가능 · 적용 시 9,041만 원']],
-        ['Twin Motor Performance ULTRA','9,541만 원','680마력',['Twin Ultra 대비 +800만 원','680마력 AWD · Ultra 고급 편의사양 유지','듀얼 챔버 에어 서스펜션 기본 · 최상위 구성']]
+        ['Single Motor Extended Range PLUS','7,384만 원','효율형',['333마력 RWD · 92kWh · 800V','Bose 14스피커 프리미엄 사운드','가격·효율·주행거리 중심의 기본 선택']],
+        ['Single Motor Extended Range ULTRA','8,184만 원','럭셔리',['Single Plus 대비 +800만 원','B&W 25스피커 1,610W · 앞/뒤 통풍 · 일렉트로크로믹 루프','에어 서스펜션 선택 가능 · 적용 시 8,484만 원']],
+        ['Twin Motor PLUS','7,960만 원','AWD',['456마력 AWD · 106kWh · 800V','Single Ultra(일반 서스펜션)보다 224만 원 낮은 가격','고급 옵션보다 AWD·출력을 우선하는 선택']],
+        ['Twin Motor ULTRA','8,884만 원','추천',['Twin Plus 대비 +924만 원','456마력 AWD + B&W·통풍·일렉트로크로믹 루프','에어 서스펜션 선택 가능 · 적용 시 9,184만 원']],
+        ['Twin Motor Performance ULTRA','9,684만 원','680마력',['Twin Ultra(일반 서스펜션) 대비 +800만 원','680마력 AWD · Ultra 고급 편의사양 유지','듀얼 챔버 에어 서스펜션 기본 · 최상위 구성']]
       ];
     }
 

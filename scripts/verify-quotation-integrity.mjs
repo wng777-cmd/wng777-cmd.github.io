@@ -19,6 +19,24 @@ const catalog=vm.runInNewContext(`(${catalogSource})`);
 const prices=priceContext.window.volvoMy27Prices;
 assert(Array.isArray(prices)&&prices.length,'MY27 가격표를 읽을 수 없음');
 
+const updatedNetPrices={
+  "ES90 Single Motor Extended Range Plus": 73840000,
+  "ES90 Single Motor Extended Range Ultra (No Air Sus)": 81840000,
+  "ES90 Single Motor Extended Range Ultra": 84840000,
+  "ES90 Twin Motor Plus": 79600000,
+  "ES90 Twin Motor Ultra (No Air Sus)": 88840000,
+  "ES90 Twin Motor Ultra": 91840000,
+  "ES90 Twin Motor Performance Ultra": 96840000,
+  "EX30 Single Motor Extended Range Core": 39910000,
+  "EX30 Single Motor Extended Range Ultra": 44790000,
+  "EX30CC Twin Motor Performance Ultra": 48120000
+};
+for(const [model,net] of Object.entries(updatedNetPrices)){
+ const row=prices.find(entry=>entry[1]===model);
+ assert(row&&row[2]-(row[5]||0)===net,model+" 적용 가격 불일치");
+ assert(catalog.some(entry=>entry[0]===model&&entry[1]===row[2]),model+" 견적 차량 기준가격 불일치");
+}
+assert(quotation.includes('estimate.netVehiclePrice!==currentRow[2]-(currentRow[5]||0)'), '구 가격 API 응답 차단 누락');
 const ex30=[
   ['EX30 Single Motor Extended Range Core',41990000,2080000],
   ['EX30 Single Motor Extended Range Ultra',47125000,2335000],
