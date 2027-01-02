@@ -179,3 +179,12 @@ window.volvoMy27Prices = [
     "Twin Motor Performance Ultra (P8 AWD)"
   ]
 ];
+
+/* 27년식 가격 안내 전용. 견적 서버의 27년식 계산 조건이 확인되면 위 목록으로 옮긴다. */
+window.volvoMy27InfoPrices = [
+  ["XC90","XC90 T8 AWD Ultra Bright",116200000],
+  ["XC90","XC90 T8 AWD Ultra Dark",116200000],
+  ["S90","S90 B5 Plus Bright",65300000],
+  ["S90","S90 B5 Ultra Bright",73900000],
+  ["S90","S90 B5 Ultra Dark",73900000]
+];

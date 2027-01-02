@@ -8,15 +8,15 @@
   window.__VOLVO_DIMENSIONS_20261007__=true;
 
   const specs={
-    XC40:{length:'4,440',width:'1,873',height:'1,652',wheelbase:'2,702',ground:'205',note:'전폭 차체 너비 1,863mm',source:'Volvo Support KR'},
-    XC60:{length:'4,708',width:'1,902',height:'1,655',wheelbase:'2,865',ground:'209',note:'B5 기준 · T8 전고 1,651mm / 지상고 200mm',source:'Volvo Support KR'},
-    XC90:{length:'4,953',width:'1,923',height:'1,767–1,771',wheelbase:'2,984',ground:'205–216',note:'전고·지상고는 차량 구성에 따라 달라질 수 있음',source:'Volvo Support KR'},
-    S90:{length:'5,090',width:'1,890',height:'1,438',wheelbase:'3,061',ground:'144',note:'전폭 차체 너비 1,879mm',source:'Volvo Support KR'},
+    XC40:{length:'4,440',width:'1,875',height:'1,640',wheelbase:'2,702',ground:'205',note:'27년식 B4 기준',source:'국내 판매 기준'},
+    XC60:{length:'4,710',width:'1,900',height:'1,650',wheelbase:'2,865',ground:'209',note:'27년식 B5 기준 · 26년식 T8 지상고 200mm',source:'국내 판매 기준'},
+    XC90:{length:'4,955',width:'1,960',height:'1,775',wheelbase:'2,984',ground:'205–216',note:'27년식 B6 기준 · T8 전고 1,770mm · 지상고는 차량 구성에 따라 다름',source:'국내 판매 기준'},
+    S90:{length:'5,090',width:'1,890',height:'1,445',wheelbase:'3,060',ground:'144',note:'27년식 B5 기준',source:'국내 판매 기준'},
     V60CC:{length:'4,787',width:'1,893',height:'1,499',wheelbase:'2,875',ground:'197',note:'V60 Cross Country · 전폭 차체 너비 1,850mm',source:'Volvo Support KR'},
-    EX30:{length:'4,233',width:'1,838',height:'1,550',wheelbase:'2,650',ground:'171',note:'순수 전기 EX30',source:'Volvo Support KR'},
-    EX30CC:{length:'4,235',width:'1,840',height:'1,575',wheelbase:'2,650',ground:'190',note:'MY26 V3.1 국내 판매자료 기준',source:'Volvo The ONE MY26 V3.1'},
-    EX90:{length:'5,037',width:'1,964',height:'1,741',wheelbase:'2,985',ground:'213',note:'6·7인승 공통 기본 차체 치수',source:'Volvo Support KR'},
-    ES90:{length:'5,000',width:'1,940',height:'1,555',wheelbase:'3,102',ground:'177',note:'MY27 V3.1 국내 판매자료 기준 · 지상고는 Volvo Support KR 기준',source:'Volvo The ONE MY27 V3.1 / Volvo Support KR'}
+    EX30:{length:'4,235',width:'1,840',height:'1,555',wheelbase:'2,650',ground:'171',note:'순수 전기 EX30 27년식 기준',source:'국내 판매 기준'},
+    EX30CC:{length:'4,235',width:'1,840',height:'1,575',wheelbase:'2,650',ground:'190',note:'EX30 Cross Country 27년식 기준',source:'국내 판매 기준'},
+    EX90:{length:'5,035',width:'1,965',height:'1,745',wheelbase:'2,985',ground:'213',note:'6·7인승 공통 · 견인장치 장착 시 전장 5,135mm',source:'국내 판매 기준'},
+    ES90:{length:'5,000',width:'1,940',height:'1,555',wheelbase:'3,102',ground:'177',note:'ES90 27년식 기준',source:'국내 판매 기준'}
   };
 
   function installStyle(){
@@ -66,8 +66,8 @@
     if(window.openModel.__dimensions20261007) return;
     const enhanced=function(key){
       const d=models[key];
-      const hasMy27=(window.volvoMy27Prices||[]).some(row=>row[0]===names[key]);
-      const years=hasMy27?(/^(XC40|XC60|XC90)$/.test(key)?'MY26 · MY27':'MY27'):d.year;
+      const hasMy27=(window.volvoMy27Prices||[]).concat(window.volvoMy27InfoPrices||[]).some(row=>row[0]===names[key]);
+      const years=hasMy27?(/^(XC40|XC60|XC90|S90)$/.test(key)?'MY26 · MY27':'MY27'):d.year;
       openM(years+' · '+d.power,names[key],d.note,specHTML(key)+cardHTML(d,key)+'<div class="alert">가격표 기준이며 출고 시점에 따라 실제 적용 금액을 확인해 주세요. 세부 옵션 적용 여부와 실제 출고 가능 사양은 상담 시 최종 확인해주세요.</div>');
     };
     enhanced.__dimensions20261007=true;

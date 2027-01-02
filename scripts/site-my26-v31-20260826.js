@@ -11,44 +11,44 @@
 
   const latestAccessories={
     'EX30 / EX30CC':[
-      'Roofbox 400 · 267만 원','Roofbox 430 Premier · 426만 원','Roofbox 500 · 270만 원',
-      'Dust Free Package · 55만 원','Dust Free Plus Package · 107만 원','Roof Basket Package · 208만 원',
-      'Rooftop Bicycle Carrier Package · 116만 원','EX Total Light Package · 100만 원','EX Total Package · 170만 원',
-      'Key Tag + Sunshade Package · 63만 원','Protection Package · 74만 원'
+      'Roofbox 400 · 2,937,000원','Roofbox 430 Premier · 4,686,000원','Roofbox 500 · 2,970,000원',
+      'Dust Free Package · 605,000원','Dust Free Plus Package · 1,177,000원','Roof Basket Package · 2,387,000원',
+      'Rooftop Bicycle Carrier Package · 1,276,000원','EX Total Light Package · 1,100,000원','EX Total Package · 1,870,000원',
+      'Key Tag + Sunshade Package · 693,000원','Protection Package · 814,000원'
     ],
     'EX90':[
-      'Towbar Package · 245만 원','Roofbox 400 · 282만 원','Roofbox 430 Premier · 431만 원','Roofbox 500 · 306만 원',
-      'Pet Lover Package · 191만 원','EV All-Weather Protection Package · 58만 원','EV Fabric Protection Package · 69만 원',
-      'Urban Road Package · 349만 원','Off-City Package · 81만 원','Integrated Running Board · 385만 5,060원'
+      'Towbar Package · 2,690,000원','Roofbox 400 · 3,100,000원','Roofbox 430 Premier · 4,740,000원','Roofbox 500 · 3,360,000원',
+      'Pet Lover Package · 2,100,000원','EV All-Weather Protection Package · 638,000원','EV Fabric Protection Package · 759,000원',
+      'Urban Road Package · 3,830,000원','Off-City Package · 890,000원','Integrated Running Board · 4,090,088원'
     ],
     'ES90':[
-      'Towbar Package · 245만 원','Roofbox 400 · 270만 원','Roofbox 430 Premier · 419만 원','Roofbox 500 · 294만 원',
-      'EV All-Weather Protection Package · 80만 원','EV Fabric Protection Package · 69만 원','Off-City Light Package · 63만 원'
+      'Towbar Package · 2,695,000원','Roofbox 400 · 2,981,000원','Roofbox 430 Premier · 4,587,000원','Roofbox 500 · 3,377,000원',
+      'EV All-Weather Protection Package · 924,000원','EV Fabric Protection Package · 792,000원','Off-City Light Package · 726,000원'
     ],
     'XC90':[
-      'Towbar Package · 230만 원','Roofbox 400 · 279만 원','Roofbox 430 Premier · 438만 원','Roofbox 500 · 282만 원',
-      'Rooftop Bicycle Carrier Package · 117만 원','Winter Sports Package · 150만 원','Pet Lover Package · 236만 원',
-      'Protective Plate Package · 88만 원','Shield Package · 120만 원','Full Shield Package · 188만 원',
-      'Protection Package · 77만 원','Illuminated Tailgate Scuff Plate · 94만 원','Integrated Running Board · 305만 원'
+      'Towbar Package · 2,530,000원','Roofbox 400 · 3,070,000원','Roofbox 430 Premier · 4,820,000원','Roofbox 500 · 3,100,000원',
+      'Rooftop Bicycle Carrier Package · 1,290,000원','Winter Sports Package · 1,650,000원','Pet Lover Package · 2,600,000원',
+      'Protective Plate Package · 970,000원','Shield Package · 1,320,000원','Full Shield Package · 2,070,000원',
+      'Protection Package · 850,000원','Illuminated Tailgate Scuff Plate · 1,030,000원','Integrated Running Board · 3,360,000원'
     ],
     'XC60':[
-      'Towbar Package · 208만 원','Roofbox 400 · 267만 원','Roofbox 430 Premier · 426만 원','Roofbox 500 · 286만 원',
-      'Rooftop Bicycle Carrier Package · 119만 원','Winter Sports Package · 150만 원','Pet Lover Package · 195만 원',
-      'Running-Plate Package · 297만 원','Protective Plate Package · 88만 원','Shield Package · 120만 원',
-      'Full Shield Package · 201만 원','Protection Package · 91만 원','Illuminated Tailgate Scuff Plate · 87만 원',
-      'Integrated Running Board · 251만 원'
+      'Towbar Package · 2,288,000원','Roofbox 400 · 2,937,000원','Roofbox 430 Premier · 4,686,000원','Roofbox 500 · 3,146,000원',
+      'Rooftop Bicycle Carrier Package · 1,309,000원','Winter Sports Package · 1,650,000원','Pet Lover Package · 2,145,000원',
+      'Running-Plate Package · 2,780,430원','Protective Plate Package · 968,000원','Shield Package · 1,320,000원',
+      'Full Shield Package · 2,210,000원','Protection Package · 1,001,000원','Illuminated Tailgate Scuff Plate · 960,000원',
+      'Integrated Running Board · 1,800,000원'
     ],
     'XC40':[
-      'Towbar Package · 196만 원','Roofbox 400 · 211만 원','Roofbox 430 Premier · 426만 원','Roofbox 500 · 270만 원',
-      'Rooftop Bicycle Carrier Package · 119만 원','Winter Sports Package · 150만 원','Running-Plate Package · 271만 원',
-      'Shield Package · 100만 원','Full Shield Package · 160만 원','Roof Spoiler · 71만 원',
-      'Illuminated Tailgate Scuff Plate · 99만 원','Integrated Running Board · 195만 원'
+      'Towbar Package · 2,156,000원','Roofbox 400 · 2,321,000원','Roofbox 430 Premier · 4,686,000원','Roofbox 500 · 2,970,000원',
+      'Rooftop Bicycle Carrier Package · 1,309,000원','Winter Sports Package · 1,650,000원','Running-Plate Package · 2,981,000원',
+      'Shield Package · 1,100,000원','Full Shield Package · 1,760,000원','Roof Spoiler · 781,000원',
+      'Illuminated Tailgate Scuff Plate · 1,089,000원','Integrated Running Board · 2,145,000원'
     ],
-    'S90':['Winter Sports Package · 150만 원','Protective Plate Package · 88만 원','Comfort Package · 87만 원'],
+    'S90':['Winter Sports Package · 1,650,000원','Protective Plate Package · 968,000원','Comfort Package · 957,000원'],
     'V60CC':[
-      'Towbar Package · 213만 원','Roofbox 400 · 279만 원','Roofbox 430 Premier · 438만 원','Roofbox 500 · 282만 원',
-      'Rooftop Bicycle Carrier Package · 131만 원','Winter Sports Package · 150만 원','Protective Plate Package · 88만 원',
-      'Shield Package · 120만 원','Full Shield Package · 201만 원','Protection Package · 91만 원','Exterior Styling Kit · 215만 원'
+      'Towbar Package · 2,343,000원','Roofbox 400 · 3,069,000원','Roofbox 430 Premier · 4,818,000원','Roofbox 500 · 3,102,000원',
+      'Rooftop Bicycle Carrier Package · 1,441,000원','Winter Sports Package · 1,650,000원','Protective Plate Package · 968,000원',
+      'Shield Package · 1,320,000원','Full Shield Package · 2,211,000원','Protection Package · 1,001,000원','Exterior Styling Kit · 2,365,000원'
     ]
   };
 
@@ -176,7 +176,7 @@
       <table class="my26-v31-ext"><thead><tr><th>모델</th><th>파워트레인</th><th>1년 연장</th><th>2년 연장</th></tr></thead><tbody>
         <tr><td>XC90</td><td>PHEV</td><td>170만</td><td>270만</td></tr><tr><td>XC60</td><td>PHEV</td><td>130만</td><td>210만</td></tr><tr><td>S90</td><td>PHEV</td><td>130만</td><td>210만</td></tr>
         <tr><td>XC90</td><td>B</td><td>110만</td><td>180만</td></tr><tr><td>XC60</td><td>B</td><td>90만</td><td>140만</td></tr><tr><td>XC40</td><td>B</td><td>80만</td><td>130만</td></tr>
-        <tr><td>S90</td><td>B</td><td>90만</td><td>140만</td></tr><tr><td>V60CC</td><td>B</td><td>80만</td><td>130만</td></tr><tr><td>EX30</td><td>EV</td><td>80만</td><td>130만</td></tr>
+        <tr><td>S90</td><td>B</td><td>90만</td><td>140만</td></tr><tr><td>V60CC</td><td>B</td><td>80만</td><td>130만</td></tr><tr><td>EX90</td><td>EV</td><td>160만</td><td>260만</td></tr><tr><td>EX30</td><td>EV</td><td>80만</td><td>130만</td></tr><tr><td>ES90</td><td>EV</td><td>150만</td><td>250만</td></tr>
       </tbody></table>
       <p class="my26-v31-foot">기본 5년/10만km에서 1년 연장 시 총 6년/12만km, 2년 연장 시 총 7년/14만km 중 먼저 도래하는 시점까지. 실제 가입 가능 여부와 금액은 계약/출고 시 최종 확인이 필요합니다.</p>
     </div>`;

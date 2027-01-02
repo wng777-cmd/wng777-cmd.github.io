@@ -193,11 +193,11 @@
       baseTitle:'CORE부터 공통 적용되는 주요 사양',
       base:[
         '어댑티브 크루즈 컨트롤 · 차선 유지 · 도로 이탈 방지',
-        '전/후방 파크 어시스트 센서 · 후방 카메라',
-        '스티어링 휠 히팅 · 앞/뒤 열선시트 · 히트펌프',
+        '전/후방 파크 어시스트 센서',
+        '스티어링 휠 히팅 · 앞좌석 열선시트 · 히트펌프',
         '12.3인치 센터 디스플레이 · TMAP 인포테인먼트 2.0',
         '앞좌석 USB-C · Bluetooth · 스마트폰 인테그레이션',
-        '전동식 트렁크 · 타이어 공기압 모니터링'
+        '타이어 공기압 모니터링 · 타이어 리페어 키트'
       ],
       trims:{
         'CORE':{kind:'base',title:'CORE 주요 구성',items:[
@@ -214,7 +214,7 @@
           '하이 레벨 인테리어 일루미네이션 · 앰비언트 라이트',
           '실내 공기 청정 · 2-구역 독립 온도 조절 · 파노라믹 글라스 루프',
           'Harman/Kardon · 서브우퍼 · 9개 스피커 · 뒷좌석 USB-C',
-          '스마트폰 무선충전 · Key Tag · 디지털 키 플러스',
+          '전동식 트렁크 · 스마트폰 무선충전 · Key Tag · 디지털 키 플러스',
           '리어 스포일러 유광 블랙',
           '19인치 5-스포크 에어로 휠 · 245/45R19'
         ]}
@@ -253,11 +253,13 @@
       ],
       trims:{
         'Twin Motor PLUS · 7-Seater':{kind:'base',title:'PLUS 7-Seater 주요 구성',items:[
+          '456마력 Twin Motor AWD · 1회 충전 최대 454km',
           '7인승 · 투어링 샤시 · LED 헤드램프',
           'Nordico 시트 · Bose 프리미엄 사운드 · 파노라믹 글라스 루프',
           '21인치 8-스포크 에어로 휠 · 앞 265/45R21 · 뒤 295/40R21'
         ]},
         'Twin Motor ULTRA · 7-Seater':{kind:'upgrade',title:'PLUS 7-Seater 대비 +1,000만 원 · 트림별 기본 사양',items:[
+          '456마력 Twin Motor AWD · 1회 충전 최대 454km',
           '에어 서스펜션 · 어댑티브 샤시',
           'High-Definition Pixel 헤드램프 · 소프트 도어 클로징',
           'Nappa 가죽 · 앞좌석 전동 사이드 서포트·마사지',
@@ -266,6 +268,7 @@
           '22인치 5-스포크 에어로 휠 · 앞 265/40R22 · 뒤 295/35R22'
         ]},
         'Twin Motor ULTRA · 6-Seater':{kind:'seat',title:'ULTRA 7-Seater 대비 +200만 원 · 좌석 변경',items:[
+          '456마력 Twin Motor AWD · 1회 충전 최대 454km',
           '2열 독립 캡틴 시트 · 6인승 구성',
           '에어 서스펜션·HD Pixel·Nappa·일렉트로크로믹 루프',
           '앞좌석 전동 사이드 서포트·마사지',
@@ -276,14 +279,14 @@
           '680마력 Twin Motor Performance · 1회 충전 최대 448km',
           '에어 서스펜션·HD Pixel·Nappa·마사지·통풍',
           'Bowers & Wilkins · 헤드레스트 스피커 · 7인승',
-          '22인치 5-스포크 글로시 블랙 다이아몬드 컷 휠 · 앞 265/40R22 · 뒤 295/35R22'
+          '22인치 5-Y 스포크 글로시 블랙 다이아몬드 컷 휠 · 앞 265/40R22 · 뒤 295/35R22'
         ]},
         'Twin Motor Performance ULTRA · 6-Seater':{kind:'seat',title:'Performance 7-Seater 대비 +200만 원 · 좌석 변경',items:[
           '680마력 Twin Motor Performance · 1회 충전 최대 448km',
           '2열 독립 캡틴 시트 · 6인승 구성',
           '앞좌석 전동 사이드 서포트·마사지',
           '에어 서스펜션·HD Pixel·Nappa·Bowers & Wilkins',
-          '22인치 5-스포크 글로시 블랙 다이아몬드 컷 휠 · 앞 265/40R22 · 뒤 295/35R22'
+          '22인치 5-Y 스포크 글로시 블랙 다이아몬드 컷 휠 · 앞 265/40R22 · 뒤 295/35R22'
         ]}
       }
     },
@@ -300,12 +303,13 @@
       ],
       trims:{
         'Single Motor Extended Range PLUS':{kind:'base',title:'Single Motor PLUS 주요 구성',items:[
-          '333마력 Single Motor Extended Range · RWD · 92kWh',
+          '333마력 Single Motor Extended Range · RWD · 1회 충전 최대 462km',
           'LED 헤드램프 · Nordico 시트 · Bose 프리미엄 사운드',
           '투어링 샤시 · 파노라믹 글라스 루프',
           '20인치 7-스포크 에어로 휠 · 앞 245/50R20 · 뒤 275/45R20'
         ]},
         'Single Motor Extended Range ULTRA':{kind:'upgrade',title:'Single Motor PLUS 대비 추가되는 기본 사양',items:[
+          '333마력 Single Motor Extended Range · RWD · 1회 충전 최대 462km',
           'High-Definition Pixel 헤드램프 · 소프트 도어 클로징',
           'Nappa 가죽 · 앞좌석 전동 사이드 서포트·마사지',
           '앞/뒤 통풍시트 · 뒷좌석 전동시트',
@@ -365,9 +369,34 @@
     if(trim.startsWith('B5'))return ['엔진 최고출력 250 PS',(key==='S90'?'FWD':'AWD')+' · 마일드 하이브리드'];
     return null;
   }
-  function trimCard(key,name,price,badge,items,spec,priceNotes,quoteUrl){
+  /* 27년식에만 해당하는 휠 명칭·샤시·인증 수치. 26년식 카드에는 적용하지 않는다. */
+  var my27Wheels={
+    XC40:[['19인치 5-스포크 매트 그래파이트','19인치 5-Y 스포크 매트 그래파이트']],
+    XC90:[['20인치 휠 · 275/45R20','20인치 5-멀티 스포크 블랙 다이아몬드 컷 휠 · 275/45R20'],['21인치 휠 · 275/40R21','21인치 5-멀티 스포크 블랙 다이아몬드 컷 휠 · 275/40R21'],['21인치 휠(275/40R21)','21인치 5-멀티 스포크 휠(275/40R21)']],
+    S90:[['19인치 휠 · 255/40R19','19인치 5-멀티 스포크 글로시 블랙 다이아몬드 컷 휠 · 255/40R19'],['20인치 휠','20인치 10-스포크 글로시 블랙 다이아몬드 컷 휠 · 255/35R20']]
+  };
+  function my27Items(model,name,source){
+    var items=source.map(function(item){
+      return (my27Wheels[model]||[]).reduce(function(text,pair){return text.replace(pair[0],pair[1]);},item);
+    });
+    if(model==='XC90'&&/^T8/i.test(name)){
+      items=items.filter(function(item){return !/순수 전기주행/.test(item);});
+      items.unshift('T8 AWD 플러그인 하이브리드 · 0→100km/h 5.4초','연비·전기 주행거리는 인증 확정 전');
+    }
+    if(model==='S90'&&/Ultra/i.test(name))items.unshift('후륜 에어 서스펜션 · 액티브 섀시');
+    return items;
+  }
+  function my27Performance(model,name){
+    return model==='XC90'&&/^T8/i.test(name)?['엔진 250 PS + 모터 115 kW','AWD · 플러그인 하이브리드']:null;
+  }
+  function yearLabel(key,d){
+    var rows=(window.volvoMy27Prices||[]).concat(window.volvoMy27InfoPrices||[]);
+    if(!rows.some(function(row){return row[0]===(names[key]||key);}))return d.year;
+    return /^(XC40|XC60|XC90|S90)$/.test(key)?'MY26 · MY27':'MY27';
+  }
+  function trimCard(key,name,price,badge,items,spec,priceNotes,quoteUrl,power27){
     var kind=spec?spec.kind:'base';
-    var power=performance(key,name);
+    var power=power27||performance(key,name);
     return '<article class="card trim-option-card '+(badge==='추천'?'rec':'')+'">'+
       '<span class="badge">'+esc(badge)+'</span><h3>'+esc(name)+'</h3><div class="price">'+esc(price)+'</div>'+
       (power?'<p class="trim-performance"><strong>'+esc(power[0])+'</strong><span>'+esc(power[1])+'</span></p>':'')+
@@ -380,7 +409,9 @@
   function cardHTML(d,key){
     var guide=(details[key]||{}).trims||{};
     var guides=new Map(Object.entries(guide).map(function(entry){return [specKey(entry[0]),entry[1]];}));
-    var current=(window.volvoMy27Prices||[]).filter(function(row){return row[0]===(names[key]||key);});
+    /* volvoMy27InfoPrices: 가격 안내만 하고 견적 연결은 하지 않는 27년식 트림 */
+    var isInfo=function(row){return (window.volvoMy27InfoPrices||[]).indexOf(row)>-1;};
+    var current=(window.volvoMy27Prices||[]).concat(window.volvoMy27InfoPrices||[]).filter(function(row){return row[0]===(names[key]||key);});
     var html='';
     if(current.length){
       html='<h3 class="trim-year-heading">MY27 트림·가격</h3><div class="cards trim-option-cards">'+current.map(function(row){
@@ -389,7 +420,7 @@
         var base=name.replace(/\s*\((?:No )?Air Sus\)|\s*\(P[58](?: AWD)?\)/gi,'');
         if(model==='EX30'||model==='EX30 Cross Country')base=/\bCore\b/i.test(base)?'CORE':'ULTRA';
         var spec=guides.get(specKey(base));
-        var items=spec?spec.items.slice():[];
+        var items=spec?my27Items(model,name,spec.items):[];
         if(model==='XC60'&&/Ultra/i.test(name))items.unshift('에어 서스펜션 · 어댑티브 섀시');
         if(model==='ES90'&&/Ultra/i.test(name)&&!/Performance/i.test(name)){
           if(/No Air Sus/i.test(name)){
@@ -403,10 +434,10 @@
         if(model==='XC60')name=name.replace(/\(Air Sus\)/i,'(에어 서스펜션 적용)');
         var notes=promo?['세제혜택 판매가 · 보조금 별도','기준가 '+won(price)+' · 프로모션 '+won(promo)]:['일반 판매가 · VAT 포함'];
         var url='quotation.html?'+new URLSearchParams({model:model,year:'27',trim:id});
-        return trimCard(key,name,won(price-promo),'MY27',items,spec,notes,url);
+        return trimCard(key,name,won(price-promo),'MY27',items,spec,notes,isInfo(row)?'':url,my27Performance(model,name));
       }).join('')+'</div>';
     }
-    if(!current.length||(/^(XC40|XC60|XC90)$/.test(key)&&!/^MY27/i.test(d.year))){
+    if(!current.length||(/^(XC40|XC60|XC90|S90)$/.test(key)&&!/^MY27/i.test(d.year))){
       html+=(current.length?'<h3 class="trim-year-heading">MY26 트림·가격</h3>':'')+'<div class="cards trim-option-cards">'+d.trims.map(function(t){
         var spec=guides.get(specKey(t[0]));
         var items=spec?spec.items:t[3].filter(function(item){return !/선택\s*시|별도\s*선택|유상\s*옵션/.test(item);});
@@ -432,7 +463,7 @@
   }
   function trimSection(key){
     var d=models[key];var guide=details[key];
-    return '<div class="alert trim-model-heading"><b>'+esc(names[key])+' · '+esc(d.year)+'</b> · '+esc(d.power)+'<br>'+esc(guide?guide.note:d.note)+'</div>'+optionPanel(key)+cardHTML(d,key);
+    return '<div class="alert trim-model-heading"><b>'+esc(names[key])+' · '+esc(yearLabel(key,d))+'</b> · '+esc(d.power)+'<br>'+esc(guide?guide.note:d.note)+'</div>'+optionPanel(key)+cardHTML(d,key);
   }
   function renderTrim(key,button){
     document.querySelectorAll('#tt button').forEach(function(x){x.classList.remove('active');});

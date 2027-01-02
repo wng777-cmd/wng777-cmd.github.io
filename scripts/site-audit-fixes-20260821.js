@@ -11,7 +11,7 @@
       trimGuides.EX30.base=[
         '272마력 Single Motor Extended Range · 후륜구동(RWD) · 0→100km/h 약 5.3초',
         '어댑티브 크루즈 컨트롤',
-        '전/후방 파크 어시스트 센서 · 후방 카메라',
+        '전/후방 파크 어시스트 센서',
         '스티어링 휠 히팅 · 앞좌석 열선시트',
         '12.3인치 터치스크린 센터 디스플레이 · TMAP 인포테인먼트 2.0',
         'High Performance 사운드 시스템 · 5개 스피커 · 18인치 휠'
@@ -36,7 +36,7 @@
     if(trimGuides.EX30CC){
       trimGuides.EX30CC.base=[
         '428마력 Twin Motor Performance AWD · 0→100km/h 3.7초',
-        '전장 4,233mm · 휠베이스 2,650mm — 일반 EX30과 동일',
+        '전장 4,235mm · 휠베이스 2,650mm — 일반 EX30과 동일',
         '전고 1,575mm — 일반 EX30 1,555mm 대비 +20mm',
         '지상고 190mm — 일반 EX30 171mm 대비 +19mm',
         '파일럿 어시스트 · 파크 파일럿 어시스트 · 360° 카메라',

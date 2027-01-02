@@ -100,14 +100,14 @@
 
   function rangeCopy(key){
     if(key==='EX90') return {
-      card:'Performance 448km',basis:'국내 복합',
-      value:'Performance 448 km',label:'국내 복합 인증',
-      detail:'Twin Motor Performance 7·6인승은 복합 448km(도심 471km · 고속 419km)로 확인되었습니다. Twin Motor 모델은 아직 TBD입니다.'
+      card:'최대 454km',basis:'국내 복합',
+      value:'최대 454 km',label:'국내 복합 인증',
+      detail:'Twin Motor는 복합 454km(도심 484km · 고속 417km), Twin Motor Performance는 복합 448km(도심 471km · 고속 419km)입니다.'
     };
     if(key==='ES90') return {
-      card:'Twin Motor 520km',basis:'국내 복합',
-      value:'Twin Motor 520 km',label:'국내 복합 인증',
-      detail:'Twin Motor PLUS·ULTRA는 복합 520km(도심 548km · 고속 486km)로 확인되었습니다. Single Motor Extended Range와 Performance는 아직 TBD입니다.'
+      card:'최대 520km',basis:'국내 복합',
+      value:'최대 520 km',label:'국내 복합 인증',
+      detail:'Twin Motor는 복합 520km(도심 548km · 고속 486km), Single Motor Extended Range는 복합 462km(도심 487km · 고속 431km)입니다. Twin Motor Performance는 인증 확정 전입니다.'
     };
     return null;
   }
