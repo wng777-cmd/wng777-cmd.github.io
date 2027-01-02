@@ -46,7 +46,7 @@
       baseTitle:'B5 AWD PLUS BRIGHT부터 기본 적용되는 주요 사양',
       base:[
         '파일럿 어시스트 · 어댑티브 크루즈 컨트롤 · 360° 카메라',
-        '다이내믹 샤시 · 전동식 파노라믹 선루프 · 전동식 트렁크',
+        '전동식 파노라믹 선루프 · 전동식 트렁크',
         '앞좌석 전동/메모리 · 전동 럼버/쿠션 익스텐션 · 앞/뒤 열선',
         '실내 공기 청정 · B5 4-구역 / T8 2-구역 독립 온도 조절',
         '12.3인치 운전자 디스플레이 · 11.2인치 센터 디스플레이 · HUD',
@@ -55,6 +55,7 @@
       trims:{
         'B5 AWD PLUS BRIGHT':{kind:'base',title:'PLUS BRIGHT 주요 구성',items:[
           '250마력 B5 AWD 마일드 하이브리드 · Nordico 시트',
+          '다이내믹 샤시',
           'High Performance 사운드 시스템',
           'Bright 그릴·사이드 윈도 데코·루프 레일',
           '19인치 5-더블 스포크 블랙 다이아몬드 컷 휠 · 235/55R19'
@@ -88,7 +89,7 @@
       baseTitle:'B6 AWD PLUS BRIGHT부터 기본 적용되는 주요 사양',
       base:[
         '7인승 · 파일럿 어시스트 · 어댑티브 크루즈 컨트롤 · 360° 카메라',
-        '투어링 샤시 · 매트릭스 LED 헤드램프 · 전동식 트렁크',
+        '매트릭스 LED 헤드램프 · 전동식 트렁크',
         '앞좌석 전동/메모리 · 앞/뒤 열선시트',
         '4-구역 독립 온도 조절 · 3열 공조장치 · 파노라믹 선루프',
         '12.3인치 운전자 디스플레이 · 11.2인치 센터 디스플레이 · HUD',
@@ -97,6 +98,7 @@
       trims:{
         'B6 AWD PLUS BRIGHT':{kind:'base',title:'PLUS BRIGHT 주요 구성',items:[
           '300마력 B6 AWD 마일드 하이브리드 · Nordico 시트',
+          '투어링 샤시',
           'High Performance 사운드 시스템',
           'Bright 외관 테마',
           '20인치 휠 · 275/45R20'
@@ -229,13 +231,13 @@
         '실내 공기 청정 · 2-구역 독립 온도 조절 · 파노라믹 글라스 루프',
         'Harman/Kardon · 서브우퍼 · 9개 스피커 · 무선충전',
         'Key Tag · 디지털 키 플러스 · 전동식 트렁크',
-        'Cross Country 전용 앞/뒤 스키드 플레이트 · 매트 블랙 휠 아치'
+        '전/후면 쉴드 디자인 · 매트 블랙 휠 아치'
       ],
       trims:{
         'ULTRA':{kind:'power',title:'EX30 ULTRA 대비 +333만 원 · 핵심 변경 품목',items:[
           '428마력 Twin Motor Performance AWD · 0→100km/h 3.7초',
           '1회 충전 최대 329km · 66kWh 배터리 · 견인능력 1,600kg',
-          'Cross Country 전용 컴포트 섀시 · 지상고 190mm',
+          'Cross Country 전용 컴포트 샤시(+12mm)',
           '19인치 5-스포크 매트 그래파이트/블랙 에어로 휠 · 235/50R19'
         ]}
       }
@@ -260,7 +262,7 @@
         ]},
         'Twin Motor ULTRA · 7-Seater':{kind:'upgrade',title:'PLUS 7-Seater 대비 +1,000만 원 · 트림별 기본 사양',items:[
           '456마력 Twin Motor AWD · 1회 충전 최대 454km',
-          '에어 서스펜션 · 어댑티브 샤시',
+          '에어 서스펜션 · 액티브 샤시',
           'High-Definition Pixel 헤드램프 · 소프트 도어 클로징',
           'Nappa 가죽 · 앞좌석 전동 사이드 서포트·마사지',
           '일렉트로크로믹 글라스 루프 · 크롬 패키지',
@@ -333,7 +335,7 @@
         ]},
         'Twin Motor Performance ULTRA':{kind:'power',title:'Twin Motor ULTRA 대비 성능·샤시·휠 변경',items:[
           '680마력 Twin Motor Performance AWD · 106kWh · 0→100km/h 4.0초',
-          '에어 서스펜션 · 어댑티브 샤시 기본 적용',
+          '에어 서스펜션 · 액티브 샤시 기본 적용',
           'HD Pixel · Nappa · 마사지 · 앞/뒤 통풍 · 뒷좌석 전동시트',
           'Bowers & Wilkins · 헤드레스트 스피커',
           '소프트 도어 클로징 · 일렉트로크로믹 글라스 루프 · 이중 접합 윈도',
@@ -377,13 +379,13 @@
   };
   function my27Items(model,name,source){
     var items=source.map(function(item){
-      return (my27Wheels[model]||[]).reduce(function(text,pair){return text.replace(pair[0],pair[1]);},item);
+      return (my27Wheels[model]||[]).reduce(function(text,pair){return text.replace(pair[0],pair[1]);},item).replace('어댑티브 샤시','액티브 샤시');
     });
     if(model==='XC90'&&/^T8/i.test(name)){
       items=items.filter(function(item){return !/순수 전기주행/.test(item);});
       items.unshift('T8 AWD 플러그인 하이브리드 · 0→100km/h 5.4초','연비·전기 주행거리는 인증 확정 전');
     }
-    if(model==='S90'&&/Ultra/i.test(name))items.unshift('후륜 에어 서스펜션 · 액티브 섀시');
+    if(model==='S90'&&/Ultra/i.test(name))items.unshift('후륜 에어 서스펜션 · 액티브 샤시');
     return items;
   }
   function my27Performance(model,name){
@@ -421,14 +423,14 @@
         if(model==='EX30'||model==='EX30 Cross Country')base=/\bCore\b/i.test(base)?'CORE':'ULTRA';
         var spec=guides.get(specKey(base));
         var items=spec?my27Items(model,name,spec.items):[];
-        if(model==='XC60'&&/Ultra/i.test(name))items.unshift('에어 서스펜션 · 어댑티브 섀시');
+        if(model==='XC60'&&/Ultra/i.test(name))items.unshift('에어 서스펜션 · 액티브 샤시');
         if(model==='ES90'&&/Ultra/i.test(name)&&!/Performance/i.test(name)){
           if(/No Air Sus/i.test(name)){
             name=name.replace(/\s*\(No Air Sus\)/i,' (에어 서스펜션 미적용)');
-            items.unshift('투어링 섀시');
+            items.unshift('투어링 샤시');
           }else{
             name+=' (에어 서스펜션 적용)';
-            items.unshift('에어 서스펜션 · 액티브 섀시');
+            items.unshift('에어 서스펜션 · 액티브 샤시');
           }
         }
         if(model==='XC60')name=name.replace(/\(Air Sus\)/i,'(에어 서스펜션 적용)');

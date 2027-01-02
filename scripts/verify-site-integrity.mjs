@@ -9,7 +9,7 @@ const assert=(condition,message)=>{if(!condition)throw new Error(message);};
 
 const index=read('index.html');
 const guide=read('guide.html');
-const mobileEntryName='mobile-20270102-my27-full-1.html';
+const mobileEntryName='mobile-20270102-my27-full-2.html';
 const mobileEntry=read(mobileEntryName);
 const loader=read('scripts/site-pdf-refresh.js');
 const detail=read('scripts/site-trim-option-detail-20260903.js');
@@ -17,7 +17,7 @@ const core=read('scripts/site-pdf-refresh-core.js');
 const versionGuard=read('scripts/site-version-guard.js');
 const release=JSON.parse(read('site-version.json')).version;
 
-assert(release==='20270102-my27-full-1',`사이트 release 값 오류: ${release}`);
+assert(release==='20270102-my27-full-2',`사이트 release 값 오류: ${release}`);
 assert(versionGuard.includes("fetch('/site-version.json?ts='"),'모바일 최신 버전 확인 요청 누락');
 assert(versionGuard.includes("window.addEventListener('pageshow'"),'모바일 bfcache 복귀 확인 누락');
 assert(versionGuard.includes("document.addEventListener('visibilitychange'"),'모바일 탭 복귀 확인 누락');
@@ -54,9 +54,9 @@ for(const [name,html] of [['index.html',index],['guide.html',guide],[mobileEntry
   }
 }
 
-assert(loader.includes("scripts/site-pdf-refresh-core.js?v=20270102-my27-full-1"),'loader: EX30 기본 렌더러 cache key 누락');
-assert(loader.includes("scripts/site-my27-price-table.js?v=20270102-my27-full-1"),'신규 차량 가격표 cache key 누락');
-const detailLoad="scripts/site-trim-option-detail-20260903.js?v=20270102-my27-full-1";
+assert(loader.includes("scripts/site-pdf-refresh-core.js?v=20270102-my27-full-2"),'loader: EX30 기본 렌더러 cache key 누락');
+assert(loader.includes("scripts/site-my27-price-table.js?v=20270102-my27-full-2"),'신규 차량 가격표 cache key 누락');
+const detailLoad="scripts/site-trim-option-detail-20260903.js?v=20270102-my27-full-2";
 assert(loader.includes(detailLoad),'loader: 상세 옵션 스크립트 또는 cache key 누락');
 assert(loader.indexOf(detailLoad)>loader.indexOf('site-source-copy-cleanup-20260826.js'),'loader: 상세 옵션 렌더러가 마지막 데이터 패치보다 먼저 로드됨');
 assert(detail.includes('@media(max-width:700px)'),'상세 옵션 UI: 모바일 규칙 누락');
